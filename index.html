@@ -94,21 +94,34 @@ body {
   font-size: 14px;
   margin-top: 6px;
 }
-.empty {
-  background: #171721;
-  border-radius: 18px;
-  padding: 30px;
-  text-align: center;
-  color: #bbb;
-  margin-top: 14px;
-}
 .item {
   background: #1c1c27;
   border-radius: 18px;
   padding: 18px;
   margin-top: 12px;
   cursor: pointer;
+  display: flex;
+  gap: 14px;
+  align-items: center;
 }
+.itemImg {
+  width: 70px;
+  height: 70px;
+  background: #2a2a38;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.itemImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.itemInfo { flex: 1; }
 .item .name {
   font-weight: bold;
   font-size: 18px;
@@ -120,6 +133,11 @@ body {
 .item .price {
   color: #ffc873;
   font-weight: bold;
+}
+.perEach {
+  color: #8fd3ff;
+  font-size: 13px;
+  margin-top: 4px;
 }
 .modal {
   display: none;
@@ -133,8 +151,8 @@ body {
   background: #171721;
   border-radius: 22px;
   padding: 20px;
-  margin-top: 40px;
-  max-height: 85vh;
+  margin-top: 30px;
+  max-height: 88vh;
   overflow-y: auto;
 }
 .panelHead {
@@ -149,6 +167,23 @@ body {
   padding: 10px 16px;
   border-radius: 12px;
   font-weight: bold;
+}
+.bigImg {
+  width: 100%;
+  height: 180px;
+  background: #2a2a38;
+  border-radius: 18px;
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  overflow: hidden;
+}
+.bigImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .boxInfo {
   background: #2a2418;
@@ -172,12 +207,18 @@ body {
   font-weight: bold;
   margin-bottom: 10px;
 }
-.payOpt {
-  background: #171721;
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 8px;
+.totalBox {
+  background: #122b22;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.totalRow {
+  display: flex;
+  justify-content: space-between;
   font-weight: bold;
+  margin: 8px 0;
+  font-size: 17px;
 }
 input {
   width: 100%;
@@ -264,10 +305,26 @@ input {
 
 <div id="itemList">
 
-  <div class="item" data-cat="brawler" data-name="Fine Burr" onclick="openItem('Fine Burr','Upgrade Materials','₱20 / 200K','1 pc','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item.','₱20','200K')">
-    <div class="name">Fine Burr</div>
-    <div class="desc">Upgrade Materials</div>
-    <div class="price">₱20 / 200K</div>
+  <div class="item" data-cat="brawler" data-name="Fine Burr"
+    onclick="openItem(
+      'Fine Burr',
+      'Upgrade Materials',
+      '1 pc',
+      'Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item.',
+      20,
+      200,
+      '🟥',
+      ''
+    )">
+    <div class="itemImg">
+      🟥
+    </div>
+    <div class="itemInfo">
+      <div class="name">Fine Burr</div>
+      <div class="desc">Upgrade Materials</div>
+      <div class="price">₱20 / 200K</div>
+      <div class="perEach">Per Each: ₱20 • 200K</div>
+    </div>
   </div>
 
 </div>
@@ -287,16 +344,22 @@ input {
       <button class="close" onclick="closeModal('itemModal')">× Close</button>
     </div>
 
+    <div class="bigImg" id="iImage"></div>
+
     <h2 id="iName"></h2>
 
     <div class="boxInfo">
       <div class="rowInfo">
-        <span>DISPLAY PRICE</span>
-        <span id="iPrice"></span>
-      </div>
-      <div class="rowInfo">
         <span>AVAILABLE</span>
         <span id="iStock"></span>
+      </div>
+      <div class="rowInfo">
+        <span>GCASH PER EACH</span>
+        <span id="iGcashEach"></span>
+      </div>
+      <div class="rowInfo">
+        <span>GOLD PER EACH</span>
+        <span id="iGoldEach"></span>
       </div>
     </div>
 
@@ -304,12 +367,20 @@ input {
     <div class="note" id="iStats"></div>
 
     <div class="payBox">
-      <div class="payTitle">Payment</div>
-      <div class="payOpt">GCash: <span id="iGcash"></span></div>
-      <div class="payOpt">Gold: <span id="iGold"></span></div>
+      <div class="payTitle">Quantity</div>
+      <input id="qty" type="number" value="1" min="1" oninput="updateTotal()">
     </div>
 
-    <input id="qty" type="number" placeholder="Enter quantity" value="1">
+    <div class="totalBox">
+      <div class="totalRow">
+        <span>Total GCash</span>
+        <span id="totalGcash">₱20</span>
+      </div>
+      <div class="totalRow">
+        <span>Total Gold</span>
+        <span id="totalGold">200K</span>
+      </div>
+    </div>
 
     <button class="copy" onclick="copyInquire()">Copy Inquiry</button>
 
@@ -329,7 +400,10 @@ input {
     <div class="note">
       1. Join the Discord server.<br><br>
       2. Message PAYASO.<br><br>
-      3. Send the item name and quantity.<br><br>
+      3. Tap the item.<br><br>
+      4. Enter quantity.<br><br>
+      5. Check the total price.<br><br>
+      6. Copy Inquiry and send it.<br><br>
       Payment first: GCash or Gold Coin.<br><br>
       Verify IGN PAYASO at Sacred Gate before trading.
     </div>
@@ -350,17 +424,49 @@ input {
 <script>
 let currentItem = "";
 let currentCat = "all";
+let gcashEach = 0;
+let goldEach = 0;
 
-function openItem(name, desc, price, stock, stats, gcash, gold) {
+function formatGold(k) {
+  if (k >= 1000) {
+    let m = k / 1000;
+    return (Number.isInteger(m) ? m : m.toFixed(1)) + "M";
+  }
+  return k + "K";
+}
+
+function openItem(name, desc, stock, stats, gcash, gold, emoji, imgUrl) {
   currentItem = name;
+  gcashEach = gcash;
+  goldEach = gold;
+
   document.getElementById("iName").textContent = name;
   document.getElementById("iDesc").textContent = desc;
-  document.getElementById("iPrice").textContent = price;
   document.getElementById("iStock").textContent = stock;
   document.getElementById("iStats").textContent = stats;
-  document.getElementById("iGcash").textContent = gcash;
-  document.getElementById("iGold").textContent = gold;
+  document.getElementById("iGcashEach").textContent = "₱" + gcashEach;
+  document.getElementById("iGoldEach").textContent = formatGold(goldEach);
+
+  if (imgUrl && imgUrl !== "") {
+    document.getElementById("iImage").innerHTML = "<img src='" + imgUrl + "' alt='" + name + "'>";
+  } else {
+    document.getElementById("iImage").textContent = emoji;
+  }
+
+  document.getElementById("qty").value = 1;
+  updateTotal();
   document.getElementById("itemModal").style.display = "block";
+}
+
+function updateTotal() {
+  let qty = Number(document.getElementById("qty").value) || 1;
+  if (qty < 1) qty = 1;
+
+  let totalG = gcashEach * qty;
+  let totalGold = goldEach * qty;
+
+  document.getElementById("totalGcash").textContent = "₱" + totalG;
+  document.getElementById("totalGold").textContent = formatGold(totalGold);
 }
 
 function openHow() {
@@ -376,10 +482,11 @@ function closeModal(id) {
 }
 
 function copyInquire() {
-  let qty = document.getElementById("qty").value;
-  let gcash = document.getElementById("iGcash").textContent;
-  let gold = document.getElementById("iGold").textContent;
-  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". GCash: " + gcash + " or Gold: " + gold + ". Thank you!";
+  let qty = Number(document.getElementById("qty").value) || 1;
+  let totalG = gcashEach * qty;
+  let totalGold = goldEach * qty;
+
+  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Each: ₱" + gcashEach + " / " + formatGold(goldEach) + ". Total: ₱" + totalG + " / " + formatGold(totalGold) + ". Thank you!";
   navigator.clipboard.writeText(text);
   alert("Copied! Send it on Discord!");
 }
@@ -392,7 +499,7 @@ function searchItem() {
     let text = item.innerText.toLowerCase();
     let matchSearch = text.includes(input);
     let matchCat = currentCat === "all" || item.dataset.cat === currentCat;
-    item.style.display = (matchSearch && matchCat) ? "block" : "none";
+    item.style.display = (matchSearch && matchCat) ? "flex" : "none";
   });
 }
 

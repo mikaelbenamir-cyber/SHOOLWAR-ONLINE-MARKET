@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAYASO Trading Hall</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0a12;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 12px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  border-radius: 24px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 180, 0, 0.35);
+  animation: heroGlow 2s infinite alternate;
+}
+
+@keyframes heroGlow {
+  from { box-shadow: 0 0 20px rgba(255,180,0,0.3); }
+  to { box-shadow: 0 0 45px rgba(255,180,0,0.6); }
+}
+
+.hero .dragon { font-size: 55px; }
+
+.hero h1 {
+  color: #ffd700;
+  font-size: 26px;
+  letter-spacing: 2px;
+  animation: titlePulse 1.5s infinite;
+}
+
+@keyframes titlePulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.hero h2 { font-size: 22px; margin-top: 4px; }
+.hero .owner { margin-top: 8px; color: #ccc; font-size: 14px; }
+
+.live {
+  display: inline-block;
+  margin-top: 10px;
+  background: #111;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.live span {
+  color: #00ff88;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+#searchBox {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #1c1c2b;
+  color: #fff;
+  font-size: 15px;
+}
+
+.sortBtn {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  background: #ffd700;
+  color: #000;
+  font-weight: bold;
+  animation: sortPulse 1.6s infinite;
+}
+
+@keyframes sortPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cat {
+  background: #1c1c2b;
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.cat.active {
+  background: #ffd700;
+  color: #000;
+}
+
+h3 { margin: 10px 4px 14px; }
+
+.item {
+  display: flex;
+  align-items: center;
+  background: #171724;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  animation: popIn 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.itemImg {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.itemInfo { flex: 1; margin-left: 10px; }
+.name { font-weight: bold; font-size: 15px; text-transform: uppercase; }
+.desc { color: #aaa; font-size: 13px; margin-top: 4px; }
+
+.right { text-align: right; }
+.qty { font-weight: bold; color: #ffd700; }
+.price { font-size: 13px; margin-top: 4px; color: #00ff88; }
+.arrow { font-size: 26px; margin-left: 8px; color: #777; }
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.75);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modalBox {
+  background: #171724;
+  border-radius: 22px;
+  padding: 22px;
+  width: 100%;
+  max-width: 420px;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { transform: scale(0.8) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modalBox h2 {
+  text-align: center;
+  color: #ffd700;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.iImage { text-align: center; font-size: 60px; margin: 10px 0; }
+.iDesc { color: #ddd; font-size: 14px; line-height: 1.5; }
+.iStock { text-align: center; color: #00ff88; font-weight: bold; margin: 12px 0; }
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  background: #10101a;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 8px 0;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+
+#qty {
+  width: 90px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #0c0c16;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+.total {
+  background: #10101a;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+
+.total div {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-weight: bold;
+}
+
+button.big {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.btnGold { background: #ffd700; color: #000; }
+.btnDiscord { background: #5865F2; color: #fff; }
+.btnClose { background: #333; color: #fff; }
+
+.shopNow {
+  animation: shopPulse 1.2s infinite;
+}
+
+@keyframes shopPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.how p {
+  margin: 10px 0;
+  color: #ddd;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  margin-top: 24px;
+  color: #888;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="dragon">🐉</div>
+  <h1>SCHOOLWARS ONLINE</h1>
+  <h2>Trading Hall</h2>
+  <div class="owner">👤 PAYASO • Sacred Gate</div>
+  <div class="live"><span>● LIVE</span> NOW</div>
+</div>
+
+<div class="searchRow">
+  <input id="searchBox" placeholder="Search items..." oninput="searchItem()">
+  <button class="sortBtn" onclick="openSort()">SORT</button>
+</div>
+
+<div class="cats">
+  <div class="cat active" onclick="setCat(this,'all')">All Items (6)</div>
+  <div class="cat" onclick="setCat(this,'gold')">Gold (1)</div>
+  <div class="cat" onclick="setCat(this,'archer')">Archer (0)</div>
+  <div class="cat" onclick="setCat(this,'shaman')">Shaman (0)</div>
+  <div class="cat" onclick="setCat(this,'brawler')">Brawler (4)</div>
+  <div class="cat" onclick="setCat(this,'swordsman')">Swordsman (0)</div>
+  <div class="cat" onclick="setCat(this,'extreme')">Extreme (0)</div>
+  <div class="cat" onclick="setCat(this,'accessories')">Accessories (1)</div>
+</div>
+
+<h3 id="listTitle">All Items</h3>
+
+<div id="itemList">
+
+  <div class="item" data-cat="gold" data-price="100"
+    onclick="openItem('GOLD COIN','Gold Coin for trading! ₱100 per 1M. Message PAYASO for your order!','AVAILABLE: 10M GOLD',100,1000,'🪙')">
+    <div class="itemImg">🪙</div>
+    <div class="itemInfo">
+      <div class="name">GOLD COIN</div>
+      <div class="desc">AVAILABLE: 10M GOLD</div>
+    </div>
+    <div class="right">
+      <div class="qty">10M</div>
+      <div class="price">₱100 / 1M</div>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="item" data-cat="brawler" data-price="10"
+    onclick="openItem('BURR','Refining item for Weapons! Upgrades weapons up to +4. Raises attack. Perfect for early upgrading!','STOCK: 30 PCS',10,100,'🔶')">
+    <div class="itemImg">🔶</div>
+    <div class="itemInfo">
+      <div class="name">BURR</div>
+      <div class="desc">UPGRADES WEAPONS +4!</div>
+    </div>
+    <div class="right">
+      <div class="qty">30 PCS</div>
+      <div class="price">₱10 / 100K</div>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="item" data-cat="brawler" data-price="250"
+    onclick="openItem('LITE DESTRUCTION GAUNTLETS [BLAZE]','Powerful Blaze gauntlets for Brawler / Extreme! Requirement: Int 272. Inflicts Burn! 40% chance for 8 seconds. Great for PVP!','STOCK: 1 PCS',250,4000,'🔥')">
+    <div class="itemImg">🔥</div>
+    <div class="itemInfo">
+      <div class="name">LITE DESTRUCTION GAUNTLETS</div>
+      <div class="desc">[BLAZE] • PVP BEAST!</div>
+    </div>
+    <div class="right">
+      <div class="qty">1 PCS</div>
+      <div class="price">₱250 / 4M</div>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="item" data-cat="brawler" data-price="200"
+    onclick="openItem('LITE DESTRUCTION GAUNTLETS [LIGHTNING]','Lightning gauntlets for Brawler / Extreme! Requirement: Int 272. Inflicts Paralysis! 35% chance for 4 seconds. Strong PVP item!','STOCK: 1 PCS',200,3500,'⚡')">
+    <div class="itemImg">⚡</div>
+    <div class="itemInfo">
+      <div class="name">LITE DESTRUCTION GAUNTLETS</div>
+      <div class="desc">[LIGHTNING] • PARALYSIS!</div>
+    </div>
+    <div class="right">
+      <div class="qty">1 PCS</div>
+      <div class="price">₱200 / 3.5M</div>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="item" data-cat="brawler" data-price="300"
+    onclick="openItem('DESTRUCTION GAUNTLETS [VENOM] +1','Deadly Venom gauntlets for Brawler / Extreme! Requirement: Dex 280. Inflicts Poison! 50% chance for 15 seconds. Very strong for PVP!','STOCK: 1 PCS',300,5000,'🟢')">
+    <div class="itemImg">🟢</div>
+    <div class="itemInfo">
+      <div class="name">DESTRUCTION GAUNTLETS</div>
+      <div class="desc">[VENOM] +1 • POISON!</div>
+    </div>
+    <div class="right">
+      <div class="qty">1 PCS</div>
+      <div class="price">₱300 / 5M</div>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="item" data-cat="accessories" data-price="8"
+    onclick="openItem('MEGAPHONE [10]','Use $ in chat to broadcast your message to everyone! Trade with players: YES.','STOCK: 100 PCS',8,200,'📣')">
+    <div class="itemImg">📣</div>
+    <div class="itemInfo">
+      <div class="name">MEGAPHONE [10]</div>
+      <div class="desc">BROADCAST! • TRADEABLE</div>
+    </div>
+    <div class="right">
+      <div class="qty">100 PCS</div>
+      <div class="price">₱8 / 200K</div>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+</div>
+
+<button class="big btnGold shopNow" onclick="openHow()">HOW TO BUY</button>
+
+<footer>
+  Verify IGN PAYASO before trading.
+</footer>
+
+<div class="modal" id="itemModal">
+  <div class="modalBox">
+    <h2 id="iName">ITEM</h2>
+    <div class="iImage" id="iImage">🪙</div>
+    <div class="iDesc" id="iDesc"></div>
+    <div class="iStock" id="iStock"></div>
+
+    <div class="priceRow">
+      <span>GCash Each</span>
+      <span id="iGcashEach">₱0</span>
+    </div>
+    <div class="priceRow">
+      <span>Gold Each</span>
+      <span id="iGoldEach">0</span>
+    </div>
+
+    <div class="qtyRow">
+      <span>Quantity</span>
+      <input id="qty" type="number" value="1" min="1" oninput="updateTotal()">
+    </div>
+
+    <div class="total">
+      <div>
+        <span>Total GCash</span>
+        <span id="totalGcash">₱0</span>
+      </div>
+      <div>
+        <span>Total Gold</span>
+        <span id="totalGold">0</span>
+      </div>
+    </div>
+
+    <button class="big btnDiscord" onclick="copyInquire()">COPY INQUIRY</button>
+    <button class="big btnClose" onclick="closeModal('itemModal')">CLOSE</button>
+  </div>
+</div>
+
+<div class="modal" id="howModal">
+  <div class="modalBox how">
+    <h2>HOW TO BUY</h2>
+    <p>1. Choose your item</p>
+    <p>2. Set quantity</p>
+    <p>3. Check total</p>
+    <p>4. Copy Inquiry</p>
+    <p>5. Pay first via GCash or Gold</p>
+    <p>6. Message PAYASO on Discord</p>
+    <p>7. Wait for confirmation!</p>
+    <button class="big btnClose" onclick="closeModal('howModal')">CLOSE</button>
+  </div>
+</div>
+
+<div class="modal" id="sortModal">
+  <div class="modalBox">
+    <h2>SORT ITEMS</h2>
+    <button class="big btnGold" onclick="sortItems('name')">NAME A-Z</button>
+    <button class="big btnGold" onclick="sortItems('priceLow')">PRICE LOW</button>
+    <button class="big btnGold" onclick="sortItems('priceHigh')">PRICE HIGH</button>
+    <button class="big btnClose" onclick="closeModal('sortModal')">CLOSE</button>
+  </div>
+</div>
+
+<script>
+let currentItem = "";
+let currentCat = "all";
+let gcashEach = 0;
+let goldEach = 0;
+
+function formatGold(k) {
+  if (k >= 1000) {
+    let m = k / 1000;
+    return (Number.isInteger(m) ? m : m.toFixed(1)) + "M";
+  }
+  return k + "K";
+}
+
+function openHow() {
+  document.getElementById("howModal").style.display = "flex";
+}
+
+function openItem(name, desc, stock, gcash, gold, emoji) {
+  currentItem = name;
+  gcashEach = gcash;
+  goldEach = gold;
+
+  document.getElementById("iName").textContent = name;
+  document.getElementById("iDesc").textContent = desc;
+  document.getElementById("iStock").textContent = stock;
+  document.getElementById("iGcashEach").textContent = "₱" + gcashEach;
+  document.getElementById("iGoldEach").textContent = formatGold(goldEach);
+  document.getElementById("iImage").textContent = emoji;
+
+  document.getElementById("qty").value = 1;
+  updateTotal();
+  document.getElementById("itemModal").style.display = "flex";
+}
+
+function updateTotal() {
+  let qty = Number(document.getElementById("qty").value) || 1;
+  if (qty < 1) qty = 1;
+
+  let totalG = gcashEach * qty;
+  let totalGold = goldEach * qty;
+
+  document.getElementById("totalGcash").textContent = "₱" + totalG;
+  document.getElementById("totalGold").textContent = formatGold(totalGold);
+}
+
+function copyInquire() {
+  let qty = Number(document.getElementById("qty").value) || 1;
+  let totalG = gcashEach * qty;
+  let totalGold = goldEach * qty;
+
+  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Each: ₱" + gcashEach + " / " + formatGold(goldEach) + ". Total: ₱" + totalG + " / " + formatGold(totalGold) + ". Thank you!";
+
+  navigator.clipboard.writeText(text);
+  alert("Copied! Send it on Discord!");
+}
+
+function searchItem() {
+  let input = document.getElementById("searchBox").value.toLowerCase();
+  let items = document.querySelectorAll("#itemList .item");
+
+  items.forEach(item => {
+    let text = item.innerText.toLowerCase();
+    let matchSearch = text.includes(input);
+    let matchCat = currentCat === "all" || item.dataset.cat === currentCat;
+    item.style.display = (matchSearch && matchCat) ? "flex" : "none";
+  });
+}
+
+function setCat(el, cat) {
+  document.querySelectorAll(".cat").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  currentCat = cat;
+
+  let title = "All Items";
+  if (cat === "gold") title = "Gold";
+  if (cat === "archer") title = "Archer";
+  if (cat === "shaman") title = "Shaman";
+  if (cat === "brawler") title = "Brawler";
+  if (cat === "swordsman") title = "Swordsman";
+  if (cat === "extreme") title = "Extreme";
+  if (cat === "accessories") title = "Accessories";
+
+  document.getElementById("listTitle").textContent = title;
+  searchItem();
+}
+
+function openSort() {
+  document.getElementById("sortModal").style.display = "flex";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function sortItems(type) {
+  let list = document.getElementById("itemList");
+  let items = Array.from(list.querySelectorAll(".

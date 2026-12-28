@@ -37,12 +37,8 @@ body {
 }
 
 @keyframes bgMove {
-  from {
-    background-position: 0% 0%;
-  }
-  to {
-    background-position: 100% 100%;
-  }
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
 }
 
 .stars {
@@ -77,12 +73,8 @@ body {
 }
 
 @keyframes heroGlow {
-  from {
-    box-shadow: 0 0 20px rgba(123, 60, 255, 0.35);
-  }
-  to {
-    box-shadow: 0 0 55px rgba(139, 92, 255, 0.85);
-  }
+  from { box-shadow: 0 0 20px rgba(123, 60, 255, 0.35); }
+  to { box-shadow: 0 0 55px rgba(139, 92, 255, 0.85); }
 }
 
 .hero h1 {
@@ -120,7 +112,6 @@ body {
   margin-bottom: 14px;
   outline: none;
   transition: 0.25s;
-  backdrop-filter: blur(8px);
 }
 
 .search:focus {
@@ -243,7 +234,6 @@ body {
   flex-shrink: 0;
   overflow: hidden;
   animation: iconFloat 2.5s ease-in-out infinite;
-  box-shadow: inset 0 0 12px rgba(255,255,255,0.08);
 }
 
 @keyframes iconFloat {
@@ -350,7 +340,7 @@ body {
 
 .modalImg img {
   width: 64px;
-  height:: 64px;
+  height: 64px;
   object-fit: cover;
 }
 
@@ -628,4 +618,6 @@ function copyInquire() {
   let totalG = gcashEach * qty;
   let totalGold = goldEach * qty;
 
-  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + q
+  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Each: ₱" + gcashEach + " / " + formatGold(goldEach) + ". Total: ₱" + totalG + " / " + formatGold(totalGold) + ". Thank you!";
+
+  navigator.clipboard.writeText(text);

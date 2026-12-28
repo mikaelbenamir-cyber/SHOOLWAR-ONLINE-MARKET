@@ -6,21 +6,22 @@
 <title>SchoolWar Trading Hall</title>
 <style>
 body {
-  background: #121217;
+  background: #0f0f14;
   color: white;
   font-family: sans-serif;
   margin: 0;
   padding: 16px;
 }
-.header {
+.top {
   color: #ffb347;
   font-weight: bold;
-  margin-bottom: 10px;
+  font-size: 20px;
+  margin-bottom: 12px;
 }
 .hero {
-  background: linear-gradient(135deg, #2a1a4a, #1a1030);
-  border-radius: 18px;
-  padding: 28px 20px;
+  background: linear-gradient(135deg, #3a2160, #1a1030);
+  border-radius: 20px;
+  padding: 30px 20px;
   text-align: center;
 }
 .hero p {
@@ -29,65 +30,119 @@ body {
   font-size: 12px;
 }
 .hero h1 {
-  margin: 5px 0;
-  font-size: 32px;
+  margin: 6px 0;
+  font-size: 34px;
+}
+.search {
+  width: 100%;
+  background: #1e1e26;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  color: white;
+  font-size: 16px;
+  margin-top: 16px;
+  box-sizing: border-box;
+}
+.cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.cat {
+  background: #1e1e26;
+  border-radius: 30px;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+}
+.cat.active {
+  background: #f0e9ff;
+  color: #111;
 }
 .box {
-  background: #1e1e26;
-  border-radius: 16px;
-  padding: 16px;
-  margin-top: 16px;
+  margin-top: 22px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .item {
-  background: #262632;
-  border-radius: 14px;
-  padding: 14px;
+  background: #1a1a22;
+  border-radius: 16px;
+  padding: 16px;
   margin-top: 12px;
+}
+.name {
+  font-size: 18px;
+  font-weight: bold;
+}
+.desc {
+  color: #bbb;
+  margin-top: 4px;
 }
 .price {
   color: #ffd166;
   font-weight: bold;
+  margin-top: 8px;
 }
-a {
+.shop {
   display: block;
   background: #8b7cff;
   color: white;
   text-align: center;
-  padding: 14px;
-  border-radius: 12px;
+  padding: 16px;
+  border-radius: 14px;
   text-decoration: none;
   font-weight: bold;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 </style>
 </head>
 <body>
 
-<div class="header">⚔️ SchoolWar</div>
+<div class="top">⚔️ SchoolWar</div>
 
 <div class="hero">
-  <p>SCHOOLWAR ONLINE</p>
+  <p>SCHOOLWARS ONLINE</p>
   <h1>Trading Hall</h1>
   <p>Buy & Sell sa School!</p>
 </div>
 
-<div class="box">
-  <h2>All Items</h2>
+<input class="search" placeholder="Search items or stats...">
 
-  <div class="item">
-    <h3>Math Book</h3>
-    <p>Good Condition</p>
-    <p class="price">₱150</p>
+<div class="cats">
+  <div class="cat active">All Items</div>
+  <div class="cat">Gold</div>
+  <div class="cat">Archer</div>
+  <div class="cat">Shaman</div>
+  <div class="cat">Brawler</div>
+  <div class="cat">Swordsman</div>
+  <div class="cat">Extreme</div>
+  <div class="cat">Accessories</div>
+</div>
+
+<div class="box">
+  <div class="row">
+    <h2>All Items</h2>
+    <p>Live</p>
   </div>
 
   <div class="item">
-  <h3>Burr</h3>
-  <p>For Attack Upgrade</p>
-  <p class="price">₱0</p>
-</div>
+    <div class="name">Math Book</div>
+    <div class="desc">Good Condition</div>
+    <div class="price">₱150</div>
+  </div>
 
+  <div class="item">
+    <div class="name">Burr</div>
+    <div class="desc">For Attack Upgrade</div>
+    <div class="price">₱0</div>
+  </div>
 
-  <a href="https://discord.gg/M72SeRRCr" target="_blank">
+  <a href="https://discord.gg/M72SeRRCr" target="_blank" class="shop">
     Shop Now
   </a>
 </div>

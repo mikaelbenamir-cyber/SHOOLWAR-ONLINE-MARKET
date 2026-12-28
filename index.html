@@ -105,14 +105,14 @@ body {
   align-items: center;
 }
 .itemImg {
-  width: 70px;
-  height: 70px;
+  width: 58px;
+  height: 58px;
   background: #2a2a38;
-  border-radius: 14px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
+  font-size: 28px;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -309,7 +309,7 @@ input {
     onclick="openItem(
       'Fine Burr',
       'Upgrade Materials',
-      '1 pc',
+      '30 pc',
       'Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item.',
       20,
       200,
@@ -324,6 +324,28 @@ input {
       <div class="desc">Upgrade Materials</div>
       <div class="price">₱20 / 200K</div>
       <div class="perEach">Per Each: ₱20 • 200K</div>
+    </div>
+  </div>
+
+  <div class="item" data-cat="brawler" data-name="Burr"
+    onclick="openItem(
+      'Burr',
+      'Upgrade Materials',
+      '30 pc',
+      'For Attack Upgrade.',
+      10,
+      100,
+      '🔴',
+      ''
+    )">
+    <div class="itemImg">
+      🔴
+    </div>
+    <div class="itemInfo">
+      <div class="name">Burr</div>
+      <div class="desc">Upgrade Materials</div>
+      <div class="price">₱10 / 100K</div>
+      <div class="perEach">Per Each: ₱10 • 100K</div>
     </div>
   </div>
 
@@ -374,11 +396,11 @@ input {
     <div class="totalBox">
       <div class="totalRow">
         <span>Total GCash</span>
-        <span id="totalGcash">₱20</span>
+        <span id="totalGcash">₱10</span>
       </div>
       <div class="totalRow">
         <span>Total Gold</span>
-        <span id="totalGold">200K</span>
+        <span id="totalGold">100K</span>
       </div>
     </div>
 
@@ -526,3 +548,4 @@ function sortItems(type) {
 
 </body>
 </html>
+

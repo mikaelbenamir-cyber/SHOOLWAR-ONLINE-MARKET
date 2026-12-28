@@ -1,13 +1,13 @@
-  <div class="item" data-cat="brawler" data-price="20"
-    onclick="openItem('FINE BURR','Refining item for Weapons! Upgrades weapons up to +9. Raises attack. Failure from +4 to +9 may vanish the item!','STOCK: 30 PCS',20,200,'💎')">
-    <div class="itemImg">💎</div>
-    <div class="itemInfo">
-      <div class="name">FINE BURR</div>
-      <div class="desc">UPGRADES WEAPONS +9!</div>
-    </div>
-    <div class="right">
-      <div class="qty">30 PCS</div>
-      <div class="price">₱20 / 200K</div>
-    </div>
-    <div class="arrow">›</div>
+<div class="item" data-cat="brawler" data-price="10"
+  onclick="openItem('BURR','Refining item for Weapons! Upgrades weapons up to +4. Raises attack. Perfect for early upgrading!','STOCK: 30 PCS',10,100,'🔶')">
+  <div class="itemImg">🔶</div>
+  <div class="itemInfo">
+    <div class="name">BURR</div>
+    <div class="desc">UPGRADES WEAPONS +4!</div>
   </div>
+  <div class="right">
+    <div class="qty">30 PCS</div>
+    <div class="price">₱10 / 100K</div>
+  </div>
+  <div class="arrow">›</div>
+</div>

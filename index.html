@@ -102,6 +102,25 @@ body {
   color: #bbb;
   margin-top: 14px;
 }
+.item {
+  background: #1c1c27;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.item .name {
+  font-weight: bold;
+  font-size: 18px;
+}
+.item .desc {
+  color: #bbb;
+  margin: 6px 0;
+}
+.item .price {
+  color: #ffc873;
+  font-weight: bold;
+}
 .modal {
   display: none;
   position: fixed;
@@ -244,9 +263,13 @@ input {
 <div class="live">● Live</div>
 
 <div id="itemList">
-  <div class="empty">
-    No items yet. New items will be posted here.
+
+  <div class="item" data-cat="brawler" data-name="Fine Burr" onclick="openItem('Fine Burr','Upgrade Materials','₱20 / 200K','1 pc','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item.','₱20','200K')">
+    <div class="name">Fine Burr</div>
+    <div class="desc">Upgrade Materials</div>
+    <div class="price">₱20 / 200K</div>
   </div>
+
 </div>
 
 <a href="https://discord.gg/M72SeRRCr" target="_blank" class="shop">
@@ -268,7 +291,7 @@ input {
 
     <div class="boxInfo">
       <div class="rowInfo">
-        <span>PRICE</span>
+        <span>DISPLAY PRICE</span>
         <span id="iPrice"></span>
       </div>
       <div class="rowInfo">
@@ -282,8 +305,8 @@ input {
 
     <div class="payBox">
       <div class="payTitle">Payment</div>
-      <div class="payOpt">GCash</div>
-      <div class="payOpt">Gold Coin</div>
+      <div class="payOpt">GCash: <span id="iGcash"></span></div>
+      <div class="payOpt">Gold: <span id="iGold"></span></div>
     </div>
 
     <input id="qty" type="number" placeholder="Enter quantity" value="1">
@@ -328,13 +351,15 @@ input {
 let currentItem = "";
 let currentCat = "all";
 
-function openItem(name, desc, price, stock, stats) {
+function openItem(name, desc, price, stock, stats, gcash, gold) {
   currentItem = name;
   document.getElementById("iName").textContent = name;
   document.getElementById("iDesc").textContent = desc;
   document.getElementById("iPrice").textContent = price;
   document.getElementById("iStock").textContent = stock;
   document.getElementById("iStats").textContent = stats;
+  document.getElementById("iGcash").textContent = gcash;
+  document.getElementById("iGold").textContent = gold;
   document.getElementById("itemModal").style.display = "block";
 }
 
@@ -352,7 +377,9 @@ function closeModal(id) {
 
 function copyInquire() {
   let qty = document.getElementById("qty").value;
-  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Payment via GCash or Gold Coin. Thank you!";
+  let gcash = document.getElementById("iGcash").textContent;
+  let gold = document.getElementById("iGold").textContent;
+  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". GCash: " + gcash + " or Gold: " + gold + ". Thank you!";
   navigator.clipboard.writeText(text);
   alert("Copied! Send it on Discord!");
 }

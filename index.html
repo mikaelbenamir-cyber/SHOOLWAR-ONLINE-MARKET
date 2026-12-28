@@ -74,6 +74,7 @@ body {
   border-radius: 16px;
   padding: 16px;
   margin-top: 12px;
+  cursor: pointer;
 }
 .name {
   font-size: 18px;
@@ -99,6 +100,54 @@ body {
   font-weight: bold;
   margin-top: 20px;
 }
+.modal {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #1a1a22;
+  padding: 22px;
+  box-sizing: border-box;
+  border-radius: 22px 22px 0 0;
+  z-index: 99;
+}
+.modal h2 {
+  margin: 0;
+}
+.pay {
+  background: #242433;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 14px 0;
+  color: #ffd166;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  background: #242433;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.copy {
+  width: 100%;
+  background: #8b7cff;
+  border: none;
+  color: white;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+.close {
+  color: #bbb;
+  text-align: center;
+  margin-top: 12px;
+}
 </style>
 </head>
 <body>
@@ -111,7 +160,7 @@ body {
   <p>Buy & Sell sa School!</p>
 </div>
 
-<input class="search" placeholder="Search items or stats...">
+<input class="search" id="searchBox" placeholder="Search items..." onkeyup="searchItem()">
 
 <div class="cats">
   <div class="cat active">All Items</div>
@@ -130,15 +179,33 @@ body {
     <p>Live</p>
   </div>
 
-  <div class="item">
+  <div class="item" onclick="openItem('Math Book','Good Condition','₱150')">
     <div class="name">Math Book</div>
     <div class="desc">Good Condition</div>
     <div class="price">₱150</div>
   </div>
 
-  <div class="item">
+  <div class="item" onclick="openItem('Burr','For Attack Upgrade','₱0')">
     <div class="name">Burr</div>
     <div class="desc">For Attack Upgrade</div>
+    <div class="price">₱0</div>
+  </div>
+
+  <div class="item" onclick="openItem('Fine Burr','For Attack Upgrade','₱0')">
+    <div class="name">Fine Burr</div>
+    <div class="desc">For Attack Upgrade</div>
+    <div class="price">₱0</div>
+  </div>
+
+  <div class="item" onclick="openItem('Lux Prot','For Defence','₱0')">
+    <div class="name">Lux Prot</div>
+    <div class="desc">For Defence</div>
+    <div class="price">₱0</div>
+  </div>
+
+  <div class="item" onclick="openItem('Prot','For Defence','₱0')">
+    <div class="name">Prot</div>
+    <div class="desc">For Defence</div>
     <div class="price">₱0</div>
   </div>
 
@@ -146,6 +213,57 @@ body {
     Shop Now
   </a>
 </div>
+
+<div class="modal" id="itemModal">
+  <h2 id="mName"></h2>
+  <p id="mDesc"></p>
+  <div class="price" id="mPrice"></div>
+
+  <div class="pay">
+    Payment First: GCash
+  </div>
+
+  <input id="qty" type="number" placeholder="Ilan kukunin mo?" value="1">
+
+  <button class="copy" onclick="copyInquire()">
+    Copy Inquire
+  </button>
+
+  <div class="close" onclick="closeItem()">Close</div>
+</div>
+
+<script>
+let currentItem = "";
+
+function openItem(name, desc, price) {
+  currentItem = name;
+  document.getElementById("mName").textContent = name;
+  document.getElementById("mDesc").textContent = desc;
+  document.getElementById("mPrice").textContent = price;
+  document.getElementById("itemModal").style.display = "block";
+}
+
+function closeItem() {
+  document.getElementById("itemModal").style.display = "none";
+}
+
+function copyInquire() {
+  let qty = document.getElementById("qty").value;
+  let text = "Hi! Gusto ko po ng " + currentItem + " x" + qty + ". Payment first po sa GCash. Salamat!";
+  navigator.clipboard.writeText(text);
+  alert("Copied! Ipadala sa Discord!");
+}
+
+function searchItem() {
+  let input = document.getElementById("searchBox").value.toLowerCase();
+  let items = document.querySelectorAll(".item");
+
+  items.forEach(item => {
+    let text = item.innerText.toLowerCase();
+    item.style.display = text.includes(input) ? "block" : "none";
+  });
+}
+</script>
 
 </body>
 </html>

@@ -23,7 +23,6 @@ body {
   padding: 45px 20px;
   text-align: center;
   border-bottom: 3px solid #8b5cff;
-  box-shadow: 0 0 30px rgba(123, 60, 255, 0.5);
   animation: heroGlow 2.5s ease-in-out infinite alternate;
 }
 
@@ -186,11 +185,6 @@ body {
   }
 }
 
-.item:hover {
-  border-color: #7b3cff;
-  box-shadow: 0 0 18px rgba(123, 60, 255, 0.35);
-}
-
 .item:active {
   transform: scale(0.97);
   background: #27273c;
@@ -208,7 +202,6 @@ body {
   font-size: 30px;
   flex-shrink: 0;
   overflow: hidden;
-  box-shadow: inset 0 0 10px rgba(255,255,255,0.05);
   animation: iconFloat 2.5s ease-in-out infinite;
 }
 
@@ -236,7 +229,6 @@ body {
   font-weight: bold;
   font-size: 18px;
   text-transform: uppercase;
-  color: #fff;
 }
 
 .desc {
@@ -336,7 +328,6 @@ body {
   color: #ddd;
   margin-top: 12px;
   line-height: 1.6;
-  font-weight: 500;
 }
 
 .qtyBox {
@@ -448,18 +439,8 @@ body {
 
   <div id="itemList">
 
-    <!-- FINE BURR -->
     <div class="item" data-cat="brawler" data-name="FINE BURR"
-      onclick="openItem(
-        'FINE BURR',
-        'Upgrade Materials',
-        '30 pc',
-        'Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.',
-        20,
-        200,
-        '🟥',
-        ''
-      )">
+      onclick="openItem('FINE BURR','Upgrade Materials','30 pc','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.',20,200,'🟥','')">
       <div class="itemImg">🟥</div>
       <div class="itemInfo">
         <div class="name">FINE BURR</div>
@@ -469,18 +450,8 @@ body {
       </div>
     </div>
 
-    <!-- BURR -->
     <div class="item" data-cat="brawler" data-name="BURR"
-      onclick="openItem(
-        'BURR',
-        'Upgrade Materials',
-        '30 pc',
-        'Refining item that upgrades weapons to a maximum of +4. Raises attack. Used on Weapons. Upgrades up to +4.',
-        10,
-        100,
-        '🔴',
-        ''
-      )">
+      onclick="openItem('BURR','Upgrade Materials','30 pc','Refining item that upgrades weapons to a maximum of +4. Raises attack. Used on Weapons. Upgrades up to +4.',10,100,'🔴','')">
       <div class="itemImg">🔴</div>
       <div class="itemInfo">
         <div class="name">BURR</div>
@@ -490,18 +461,8 @@ body {
       </div>
     </div>
 
-    <!-- GOLD COIN -->
     <div class="item" data-cat="gold" data-name="GOLD COIN"
-      onclick="openItem(
-        'GOLD COIN',
-        'Gold',
-        '30 pc',
-        'Gold Coin for trading. Price: ₱50 GCash per 1M.',
-        50,
-        1000,
-        '🟡',
-        ''
-      )">
+      onclick="openItem('GOLD COIN','Gold','30 pc','Gold Coin for trading. Price: ₱50 GCash per 1M.',50,1000,'🟡','')">
       <div class="itemImg">🟡</div>
       <div class="itemInfo">
         <div class="name">GOLD COIN</div>
@@ -511,18 +472,8 @@ body {
       </div>
     </div>
 
-    <!-- PROT POT -->
     <div class="item" data-cat="extreme" data-name="PROT POT"
-      onclick="openItem(
-        'PROT POT',
-        'Upgrade Materials',
-        '30 pc',
-        'Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.',
-        10,
-        100,
-        '🟨',
-        ''
-      )">
+      onclick="openItem('PROT POT','Upgrade Materials','30 pc','Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.',10,100,'🟨','')">
       <div class="itemImg">🟨</div>
       <div class="itemInfo">
         <div class="name">PROT POT</div>
@@ -532,18 +483,8 @@ body {
       </div>
     </div>
 
-    <!-- LUX PROT POT -->
     <div class="item" data-cat="extreme" data-name="LUX PROT POT"
-      onclick="openItem(
-        'LUX PROT POT',
-        'Upgrade Materials',
-        '30 pc',
-        'Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.',
-        20,
-        200,
-        '🟠',
-        ''
-      )">
+      onclick="openItem('LUX PROT POT','Upgrade Materials','30 pc','Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.',20,200,'🟠','')">
       <div class="itemImg">🟠</div>
       <div class="itemInfo">
         <div class="name">LUX PROT POT</div>
@@ -556,17 +497,13 @@ body {
   </div>
 </div>
 
-<!-- ITEM MODAL -->
 <div class="modal" id="itemModal">
   <div class="modalBox">
     <button class="closeX" onclick="closeModal('itemModal')">×</button>
-
     <div class="modalImg" id="iImage">🟡</div>
-
     <h2 id="iName">ITEM</h2>
     <p><b id="iStock">30 pc</b></p>
     <p id="iDesc"></p>
-    <p id="iStats"></p>
 
     <div class="qtyBox">
       <label>Quantity</label>
@@ -585,7 +522,6 @@ body {
   </div>
 </div>
 
-<!-- SORT MODAL -->
 <div class="modal" id="sortModal">
   <div class="modalBox">
     <button class="closeX" onclick="closeModal('sortModal')">×</button>
@@ -620,7 +556,6 @@ function openItem(name, desc, stock, stats, gcash, gold, emoji, imgUrl) {
   document.getElementById("iName").textContent = name;
   document.getElementById("iDesc").textContent = desc;
   document.getElementById("iStock").textContent = stock;
-  document.getElementById("iStats").textContent = stats;
   document.getElementById("iGcashEach").textContent = "₱" + gcashEach;
   document.getElementById("iGoldEach").textContent = formatGold(goldEach);
 
@@ -652,6 +587,7 @@ function copyInquire() {
   let totalGold = goldEach * qty;
 
   let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Each: ₱" + gcashEach + " / " + formatGold(goldEach) + ". Total: ₱" + totalG + " / " + formatGold(totalGold) + ". Thank you!";
+
   navigator.clipboard.writeText(text);
   alert("Copied! Send it on Discord!");
 }
@@ -671,4 +607,36 @@ function searchItem() {
 function setCat(el, cat) {
   document.querySelectorAll(".cat").forEach(c => c.classList.remove("active"));
   el.classList.add("active");
- 
+  currentCat = cat;
+  searchItem();
+}
+
+function openSort() {
+  document.getElementById("sortModal").style.display = "block";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function sortItems(type) {
+  let list = document.getElementById("itemList");
+  let items = Array.from(list.querySelectorAll(".item"));
+
+  if (type === "name") {
+    items.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
+  }
+
+  items.forEach(item => list.appendChild(item));
+  closeModal("sortModal");
+}
+
+window.onclick = function(e) {
+  if (e.target.classList.contains("modal")) {
+    e.target.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

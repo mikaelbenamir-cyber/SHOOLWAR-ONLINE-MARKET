@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SchoolWar Trading Hall</title>
+<title>PAYASO Trading Hall</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -94,47 +94,13 @@ body {
   font-size: 14px;
   margin-top: 6px;
 }
-.item {
+.empty {
   background: #171721;
   border-radius: 18px;
-  padding: 16px;
-  margin-top: 14px;
-  cursor: pointer;
-}
-.itemTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.name {
-  font-size: 18px;
-  font-weight: bold;
-}
-.desc {
+  padding: 30px;
+  text-align: center;
   color: #bbb;
-  margin-top: 6px;
-}
-.stats {
-  margin-top: 10px;
-}
-.stat {
-  display: inline-block;
-  background: #123524;
-  color: #7dffb3;
-  padding: 7px 10px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: bold;
-  margin: 4px 4px 0 0;
-}
-.price {
-  color: #ffd166;
-  font-weight: bold;
-  margin-top: 10px;
-}
-.stock {
-  color: #ddd;
-  font-size: 14px;
+  margin-top: 14px;
 }
 .modal {
   display: none;
@@ -246,7 +212,7 @@ input {
 <div class="hero">
   <p>SCHOOLWARS ONLINE</p>
   <h1>Trading Hall</h1>
-  <small>Your Name • Your Gate</small>
+  <small>PAYASO • Sacred Gate</small>
 </div>
 
 <div class="searchRow">
@@ -272,74 +238,9 @@ input {
 <div class="live">● Live</div>
 
 <div id="itemList">
-
-  <div class="item" data-cat="gold" data-name="SchoolWars Gold" onclick="openItem('SchoolWars Gold','Million','100GC','42 pcs','gold')">
-    <div class="itemTop">
-      <div class="name">SchoolWars Gold</div>
-      <div>›</div>
-    </div>
-    <div class="desc">Million</div>
-    <div class="price">100GC</div>
-    <div class="stock">42 pcs</div>
+  <div class="empty">
+    Wala pa! Ako na maglalagay ng items 😎
   </div>
-
-  <div class="item" data-cat="accessories" data-name="Jade Ring Lv120" onclick="openItem('Jade Ring [Lv:120]','Accessories','250K','1 pc','accessories','Defence: +4, Dex: +7','Level: 120')">
-    <div class="itemTop">
-      <div class="name">Jade Ring [Lv:120]</div>
-      <div>›</div>
-    </div>
-    <div class="desc">View stats</div>
-    <div class="stats">
-      <span class="stat">Defence: +4</span>
-      <span class="stat">Dex: +7</span>
-    </div>
-    <div class="price">250K</div>
-    <div class="stock">1 pc</div>
-  </div>
-
-  <div class="item" data-cat="swordsman" data-name="Lite Solar Sword Lightning" onclick="openItem('Lite Solar Sword [Lightning]','Swordsman','20M','1 pc','swordsman','Attack: +3.43%, Accuracy: +5, Int: +5, Energy Value: +109','')">
-    <div class="itemTop">
-      <div class="name">Lite Solar Sword [Lightning]</div>
-      <div>›</div>
-    </div>
-    <div class="desc">View stats</div>
-    <div class="stats">
-      <span class="stat">Attack: +3.43%</span>
-      <span class="stat">Accuracy: +5</span>
-      <span class="stat">Int: +5</span>
-      <span class="stat">Energy: +109</span>
-    </div>
-    <div class="price">20M</div>
-    <div class="stock">1 pc</div>
-  </div>
-
-  <div class="item" data-cat="materials" data-name="Fine Burr" onclick="openItem('Fine Burr','For Attack Upgrade','₱0','Many','materials','','')">
-    <div class="itemTop">
-      <div class="name">Fine Burr</div>
-      <div>›</div>
-    </div>
-    <div class="desc">For Attack Upgrade</div>
-    <div class="price">₱0</div>
-  </div>
-
-  <div class="item" data-cat="materials" data-name="Lux Prot" onclick="openItem('Lux Prot','For Defence','₱0','Many','materials','','')">
-    <div class="itemTop">
-      <div class="name">Lux Prot</div>
-      <div>›</div>
-    </div>
-    <div class="desc">For Defence</div>
-    <div class="price">₱0</div>
-  </div>
-
-  <div class="item" data-cat="materials" data-name="Prot" onclick="openItem('Prot','For Defence','₱0','Many','materials','','')">
-    <div class="itemTop">
-      <div class="name">Prot</div>
-      <div>›</div>
-    </div>
-    <div class="desc">For Defence</div>
-    <div class="price">₱0</div>
-  </div>
-
 </div>
 
 <a href="https://discord.gg/M72SeRRCr" target="_blank" class="shop">
@@ -380,7 +281,7 @@ input {
     <button class="copy" onclick="copyInquire()">Copy Inquiry</button>
 
     <div class="note">
-      Payment first. Confirm muna sa Discord bago magbayad.
+      Payment first. Confirm muna sa Discord kay PAYASO bago magbayad.
     </div>
   </div>
 </div>
@@ -394,7 +295,7 @@ input {
 
     <div class="note">
       1. Pumunta sa Discord.<br><br>
-      2. Pm mo ako.<br><br>
+      2. Pm PAYASO.<br><br>
       3. Sabihin ang item + quantity.<br><br>
       Payment first: GCash or Gold.
     </div>
@@ -416,13 +317,13 @@ input {
 let currentItem = "";
 let currentCat = "all";
 
-function openItem(name, desc, price, stock, cat, stats, extra) {
+function openItem(name, desc, price, stock, stats) {
   currentItem = name;
   document.getElementById("iName").textContent = name;
   document.getElementById("iDesc").textContent = desc;
   document.getElementById("iPrice").textContent = price;
   document.getElementById("iStock").textContent = stock;
-  document.getElementById("iStats").textContent = stats + " " + extra;
+  document.getElementById("iStats").textContent = stats;
   document.getElementById("itemModal").style.display = "block";
 }
 
@@ -440,7 +341,7 @@ function closeModal(id) {
 
 function copyInquire() {
   let qty = document.getElementById("qty").value;
-  let text = "Hi! Gusto ko po ng " + currentItem + " x" + qty + ". Payment po sa GCash o Gold. Salamat!";
+  let text = "Hi PAYASO! Gusto ko po ng " + currentItem + " x" + qty + ". Payment po sa GCash o Gold. Salamat!";
   navigator.clipboard.writeText(text);
   alert("Copied! Ipadala sa Discord!");
 }

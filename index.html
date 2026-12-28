@@ -16,7 +16,7 @@ h1{color:#ffd700;font-size:26px;letter-spacing:2px;animation:pulse 1.5s infinite
 .live{display:inline-block;margin-top:10px;background:#111;padding:6px 14px;border-radius:20px;font-size:13px}
 .live span{color:#00ff88;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.3}}
-.row{display:flex;gap:8px;margin:16px 0}
+.row{display:flex;gap:8px;margin:16px 0;align-items:center}
 #search{flex:1;padding:14px;border-radius:14px;border:none;background:#1c1c2b;color:#fff;font-size:15px}
 .sort{padding:14px 18px;border:none;border-radius:14px;background:#ffd700;font-weight:bold;animation:sp 1.6s infinite}
 @keyframes sp{50%{transform:scale(1.06)}}
@@ -35,14 +35,20 @@ h1{color:#ffd700;font-size:26px;letter-spacing:2px;animation:pulse 1.5s infinite
 .price{font-size:13px;margin-top:4px;color:#00ff88}
 .arrow{font-size:26px;margin-left:8px;color:#777}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:16px}
-.box{background:#171724;border-radius:22px;padding:22px;width:100%;max-width:420px;animation:mi .3s ease}
+.box{background:#171724;border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;animation:mi .3s ease}
 @keyframes mi{from{transform:scale(.8);opacity:0}}
 .box h2{text-align:center;color:#ffd700;margin-bottom:12px}
 .big{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:bold;margin-top:8px}
 .gold{background:#ffd700;color:#000}
 .disc{background:#5865F2;color:#fff}
+.green{background:#00c853;color:#000}
 .close{background:#333;color:#fff}
 .how p{margin:10px 0;color:#ddd}
+.cartCount{background:#ff3b3b;color:#fff;border-radius:20px;padding:4px 10px;font-size:13px;margin-left:6px}
+.cartItem{background:#10101a;border-radius:12px;padding:12px;margin:10px 0}
+.cartItem b{color:#ffd700}
+.qtyRow{display:flex;gap:8px;margin-top:8px;align-items:center}
+.qtyRow input{width:70px;padding:8px;border-radius:8px;background:#0c0c16;color:#fff;text-align:center;border:none}
 footer{text-align:center;margin-top:24px;color:#888;font-size:13px}
 </style>
 </head>
@@ -59,6 +65,10 @@ footer{text-align:center;margin-top:24px;color:#888;font-size:13px}
 <div class="row">
   <input id="search" placeholder="Search items..." oninput="searchIt()">
   <button class="sort" onclick="openSort()">SORT</button>
+</div>
+
+<div class="row">
+  <button class="big gold" style="margin:0" onclick="openCart()">🛒 CART <span class="cartCount" id="cartCount">0</span></button>
 </div>
 
 <div class="cats">
@@ -164,8 +174,23 @@ footer{text-align:center;margin-top:24px;color:#888;font-size:13px}
       <span>Total ₱<b id="tG">0</b></span>
       <span>Gold <b id="tGold">0</b></span>
     </div>
-    <button class="big disc" onclick="copy()">COPY INQUIRY</button>
+    <button class="big green" onclick="addToCart()">ADD TO CART 🛒</button>
+    <button class="big disc" onclick="copy()">COPY ONLY THIS</button>
     <button class="big close" onclick="closeM('itemModal')">CLOSE</button>
+  </div>
+</div>
+
+<div class="modal" id="cartModal">
+  <div class="box">
+    <h2>🛒 YOUR CART</h2>
+    <div id="cartList"></div>
+    <div class="row" style="background:#10101a;padding:14px;border-radius:14px;font-weight:bold;margin-top:10px">
+      <span>GRAND ₱<b id="cartG">0</b></span>
+      <span>Gold <b id="cartGold">0</b></span>
+    </div>
+    <button class="big disc" onclick="copyCart()">COPY FULL ORDER</button>
+    <button class="big close" onclick="clearCart()">CLEAR CART</button>
+    <button class="big gold" onclick="closeM('cartModal')">BACK</button>
   </div>
 </div>
 
@@ -174,11 +199,13 @@ footer{text-align:center;margin-top:24px;color:#888;font-size:13px}
     <h2>HOW TO BUY</h2>
     <p>1. Tap item</p>
     <p>2. Set quantity</p>
-    <p>3. Check total</p>
-    <p>4. Copy Inquiry</p>
-    <p>5. Pay first</p>
-    <p>6. Message PAYASO</p>
-    <p>7. Wait confirmation!</p>
+    <p>3. Add to Cart</p>
+    <p>4. Add more</p>
+    <p>5. Open Cart</p>
+    <p>6. Copy Full Order</p>
+    <p>7. Pay first</p>
+    <p>8. Message PAYASO</p>
+    <p>9. Wait confirmation!</p>
     <button class="big close" onclick="closeM('howModal')">CLOSE</button>
   </div>
 </div>
@@ -194,7 +221,7 @@ footer{text-align:center;margin-top:24px;color:#888;font-size:13px}
 </div>
 
 <script>
-let item="",cat="all",gc=0,go=0;
+let item="",cat="all",gc=0,go=0,cart=[];
 
 function fg(k){
  if(k>=1000){
@@ -204,7 +231,7 @@ function fg(k){
  return k+"K";
 }
 
-function openHow(){document.getElementById("howModal").style.display="flex"}
+function openHow(){howModal.style.display="flex"}
 
 function openItem(n,d,s,g,gold,e){
  item=n;gc=g;go=gold;
@@ -226,11 +253,58 @@ function total(){
  tGold.textContent=fg(go*q);
 }
 
+function addToCart(){
+ let q=Number(qty.value)||1;
+ if(q<1)q=1;
+ let f=false;
+ cart.forEach(x=>{if(x.n===item){x.q+=q;f=true}});
+ if(!f)cart.push({n:item,q:q,g:gc,gold:go});
+ updateCart();
+ alert("Added!");
+ closeM("itemModal");
+}
+
+function updateCart(){
+ cartCount.textContent=cart.length;
+ let h="",tg=0,tg2=0;
+ cart.forEach((x,i)=>{
+  let a=x.g*x.q,b=x.gold*x.q;
+  tg+=a;tg2+=b;
+  h+="<div class='cartItem'><b>"+x.n+"</b><br>Qty: "+x.q+"<br>Each: ₱"+x.g+" / "+fg(x.gold)+"<br>Total: ₱"+a+" / "+fg(b);
+  h+="<div class='qtyRow'><button class='big gold' style='margin:0;padding:8px' onclick='chg("+i+",-1)'>-</button>";
+  h+="<input value='"+x.q+"' oninput='setq("+i+",this.value)'>";
+  h+="<button class='big gold' style='margin:0;padding:8px' onclick='chg("+i+",1)'>+</button>";
+  h+="<button class='big close' style='margin:0;padding:8px' onclick='del("+i+")'>X</button></div></div>";
+ });
+ cartList.innerHTML=h;
+ cartG.textContent=tg;
+ cartGold.textContent=fg(tg2);
+}
+
+function chg(i,a){cart[i].q+=a;if(cart[i].q<1)cart[i].q=1;updateCart()}
+function setq(i,v){let q=Number(v)||1;if(q<1)q=1;cart[i].q=q;updateCart()}
+function del(i){cart.splice(i,1);updateCart()}
+function openCart(){updateCart();cartModal.style.display="flex"}
+function clearCart(){cart=[];updateCart()}
+
+function copyCart(){
+ if(!cart.length){alert("Empty!");return}
+ let t="Hi PAYASO! I want to order:\n\n",tg=0,tg2=0;
+ cart.forEach(x=>{
+  let a=x.g*x.q,b=x.gold*x.q;
+  tg+=a;tg2+=b;
+  t+=x.n+" x"+x.q+". Each: ₱"+x.g+" / "+fg(x.gold)+". Total: ₱"+a+" / "+fg(b)+"\n";
+ });
+ t+="\nGRAND: ₱"+tg+" / "+fg(tg2)+"\nThank you!";
+ navigator.clipboard.writeText(t);
+ alert("FULL ORDER COPIED!");
+}
+
 function copy(){
  let q=Number(qty.value)||1;
- let txt="Hi PAYASO! I want "+item+" x"+q+". Each: ₱"+gc+" / "+fg(go)+". Total: ₱"+(gc*q)+" / "+fg(go*q)+". Thank you!";
- navigator.clipboard.writeText(txt);
- alert("Copied! Send it!");
+ let t="Hi PAYASO! I want "+item+" x"+q+". Each: ₱"+gc+" / "+fg(go)+". Total: ₱"+(gc*q)+" / "+fg(go*q)+". Thank you!";
+ navigator.clipboard.writeText(t);
+ alert("Copied!");
 }
 
 function searchIt(){

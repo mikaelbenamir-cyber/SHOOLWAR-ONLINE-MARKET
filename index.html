@@ -13,16 +13,66 @@
 }
 
 body {
-  background: #0f0f1a;
+  background: #080812;
   color: #fff;
   padding-bottom: 90px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(123, 60, 255, 0.35), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(255, 60, 200, 0.22), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(60, 120, 255, 0.28), transparent 40%),
+    linear-gradient(180deg, #0b0b1a, #05050a);
+  background-size: 200% 200%;
+  animation: bgMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 70%, #c9a8ff, transparent),
+    radial-gradient(1px 1px at 55% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 75% 80%, #8b5cff, transparent),
+    radial-gradient(1px 1px at 90% 45%, #fff, transparent);
+  animation: starsPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes starsPulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
 }
 
 .hero {
-  background: radial-gradient(circle at top, #3b1670, #0c0c16 70%);
-  padding: 45px 20px;
+  background: radial-gradient(circle at top, #4b1c8f, #0c0c16 75%);
+  padding: 50px 20px;
   text-align: center;
   border-bottom: 3px solid #8b5cff;
+  box-shadow: 0 0 40px rgba(123, 60, 255, 0.6);
   animation: heroGlow 2.5s ease-in-out infinite alternate;
 }
 
@@ -31,30 +81,26 @@ body {
     box-shadow: 0 0 20px rgba(123, 60, 255, 0.35);
   }
   to {
-    box-shadow: 0 0 45px rgba(139, 92, 255, 0.75);
+    box-shadow: 0 0 55px rgba(139, 92, 255, 0.85);
   }
 }
 
 .hero h1 {
-  font-size: 30px;
+  font-size: 31px;
   letter-spacing: 3px;
-  color: #d4bfff;
-  text-shadow: 0 0 15px #7b3cff;
+  color: #e0d1ff;
+  text-shadow: 0 0 18px #7b3cff;
   animation: titlePulse 2s ease-in-out infinite;
 }
 
 @keyframes titlePulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.03);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
 .hero p {
-  margin-top: 8px;
-  color: #bbb;
+  margin-top: 10px;
+  color: #ccc;
   font-size: 14px;
   letter-spacing: 1px;
 }
@@ -67,18 +113,19 @@ body {
   width: 100%;
   padding: 16px;
   border-radius: 16px;
-  border: 1px solid #3a3a55;
-  background: #1e1e2e;
+  border: 1px solid #4a4a70;
+  background: rgba(30, 30, 46, 0.9);
   color: #fff;
   font-size: 15px;
   margin-bottom: 14px;
   outline: none;
   transition: 0.25s;
+  backdrop-filter: blur(8px);
 }
 
 .search:focus {
   border-color: #8b5cff;
-  box-shadow: 0 0 12px rgba(123, 60, 255, 0.4);
+  box-shadow: 0 0 15px rgba(123, 60, 255, 0.5);
   transform: translateY(-2px);
 }
 
@@ -89,23 +136,19 @@ body {
 }
 
 .sortBtn {
-  padding: 12px 20px;
+  padding: 12px 22px;
   background: linear-gradient(135deg, #7b3cff, #5a24cc);
   border: none;
   color: #fff;
   border-radius: 14px;
   font-weight: bold;
-  box-shadow: 0 4px 15px rgba(123, 60, 255, 0.4);
+  box-shadow: 0 4px 18px rgba(123, 60, 255, 0.5);
   animation: btnPulse 2s ease-in-out infinite;
 }
 
 @keyframes btnPulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.04);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
 .status {
@@ -118,12 +161,8 @@ body {
 }
 
 @keyframes blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 .cats {
@@ -136,7 +175,7 @@ body {
 .cat {
   white-space: nowrap;
   padding: 11px 16px;
-  background: #1e1e2e;
+  background: rgba(30, 30, 46, 0.9);
   border: 1px solid #2e2e44;
   border-radius: 20px;
   font-size: 13px;
@@ -151,21 +190,22 @@ body {
 .cat.active {
   background: #7b3cff;
   border-color: #a78bfa;
-  box-shadow: 0 0 12px rgba(123, 60, 255, 0.6);
+  box-shadow: 0 0 15px rgba(123, 60, 255, 0.7);
 }
 
 .item {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: linear-gradient(135deg, #1e1e2e, #181824);
+  background: linear-gradient(135deg, rgba(30,30,46,0.95), rgba(20,20,32,0.95));
   padding: 16px;
   border-radius: 18px;
   margin-bottom: 14px;
   cursor: pointer;
-  border: 1px solid #2e2e44;
+  border: 1px solid #33334d;
   transition: 0.25s;
   animation: popIn 0.5s ease both;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
 }
 
 .item:nth-child(1) { animation-delay: 0.05s; }
@@ -187,8 +227,8 @@ body {
 
 .item:active {
   transform: scale(0.97);
-  background: #27273c;
-  border-color: #7b3cff;
+  border-color: #8b5cff;
+  box-shadow: 0 0 25px rgba(123, 60, 255, 0.5);
 }
 
 .itemImg {
@@ -203,15 +243,12 @@ body {
   flex-shrink: 0;
   overflow: hidden;
   animation: iconFloat 2.5s ease-in-out infinite;
+  box-shadow: inset 0 0 12px rgba(255,255,255,0.08);
 }
 
 @keyframes iconFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 .itemImg img {
@@ -229,12 +266,14 @@ body {
   font-weight: bold;
   font-size: 18px;
   text-transform: uppercase;
+  color: #fff;
 }
 
 .desc {
   font-size: 12px;
-  color: #aaa;
-  margin-top: 4px;
+  color: #b5b5c8;
+  margin-top: 5px;
+  line-height: 1.4;
 }
 
 .price {
@@ -246,7 +285,7 @@ body {
 
 .perEach {
   font-size: 11px;
-  color: #888;
+  color: #999;
   margin-top: 4px;
 }
 
@@ -257,19 +296,19 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.88);
+  background: rgba(0,0,0,0.9);
   z-index: 99;
   padding: 20px;
 }
 
 .modalBox {
-  background: linear-gradient(180deg, #1f1f30, #171722);
+  background: linear-gradient(180deg, #202033, #15151f);
   max-width: 420px;
   margin: 30px auto;
   padding: 26px;
   border-radius: 22px;
-  border: 1px solid #4a4a70;
-  box-shadow: 0 0 35px rgba(123, 60, 255, 0.55);
+  border: 1px solid #5a5a8a;
+  box-shadow: 0 0 45px rgba(123, 60, 255, 0.7);
   animation: modalIn 0.3s ease;
 }
 
@@ -311,21 +350,21 @@ body {
 
 .modalImg img {
   width: 64px;
-  height: 64px;
+  height:: 64px;
   object-fit: cover;
 }
 
 .modal h2 {
   text-transform: uppercase;
   font-size: 27px;
-  color: #d4bfff;
-  text-shadow: 0 0 12px rgba(123, 60, 255, 0.6);
+  color: #e0d1ff;
+  text-shadow: 0 0 14px rgba(123, 60, 255, 0.7);
   margin-bottom: 10px;
 }
 
 .modal p {
   font-size: 16px;
-  color: #ddd;
+  color: #e0e0ee;
   margin-top: 12px;
   line-height: 1.6;
 }
@@ -344,7 +383,7 @@ body {
   padding: 15px;
   margin-top: 8px;
   border-radius: 14px;
-  border: 1px solid #3a3a55;
+  border: 1px solid #4a4a70;
   background: #2a2a3c;
   color: #fff;
   font-size: 18px;
@@ -353,10 +392,10 @@ body {
 
 .total {
   margin-top: 20px;
-  background: #242438;
+  background: rgba(36, 36, 56, 0.95);
   padding: 20px;
   border-radius: 16px;
-  border: 1px solid #3a3a55;
+  border: 1px solid #4a4a70;
 }
 
 .total div {
@@ -391,7 +430,7 @@ body {
 .shop {
   background: linear-gradient(135deg, #8b5cff, #6a2ee0);
   color: #fff;
-  box-shadow: 0 4px 18px rgba(123, 60, 255, 0.5);
+  box-shadow: 0 4px 22px rgba(123, 60, 255, 0.6);
   animation: btnPulse 2s ease-in-out infinite;
 }
 
@@ -404,12 +443,15 @@ body {
   text-align: center;
   padding: 28px;
   font-size: 13px;
-  color: #888;
+  color: #999;
   letter-spacing: 1px;
 }
 </style>
 </head>
 <body>
+
+<div class="bg"></div>
+<div class="stars"></div>
 
 <div class="hero">
   <h1>PAYASO • Sacred Gate</h1>
@@ -440,55 +482,55 @@ body {
   <div id="itemList">
 
     <div class="item" data-cat="brawler" data-name="FINE BURR"
-      onclick="openItem('FINE BURR','Upgrade Materials','30 pc','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.',20,200,'🟥','')">
+      onclick="openItem('FINE BURR','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.','30 pc',20,200,'🟥','')">
       <div class="itemImg">🟥</div>
       <div class="itemInfo">
         <div class="name">FINE BURR</div>
-        <div class="desc">Upgrade Materials</div>
+        <div class="desc">Upgrades weapons up to +9. Raises attack.</div>
         <div class="price">₱20 / 200K</div>
         <div class="perEach">Per Each: ₱20 • 200K</div>
       </div>
     </div>
 
     <div class="item" data-cat="brawler" data-name="BURR"
-      onclick="openItem('BURR','Upgrade Materials','30 pc','Refining item that upgrades weapons to a maximum of +4. Raises attack. Used on Weapons. Upgrades up to +4.',10,100,'🔴','')">
+      onclick="openItem('BURR','Refining item that upgrades weapons to a maximum of +4. Raises attack. Used on Weapons. Upgrades up to +4.','30 pc',10,100,'🔴','')">
       <div class="itemImg">🔴</div>
       <div class="itemInfo">
         <div class="name">BURR</div>
-        <div class="desc">Upgrade Materials</div>
+        <div class="desc">Upgrades weapons up to +4. Raises attack.</div>
         <div class="price">₱10 / 100K</div>
         <div class="perEach">Per Each: ₱10 • 100K</div>
       </div>
     </div>
 
     <div class="item" data-cat="gold" data-name="GOLD COIN"
-      onclick="openItem('GOLD COIN','Gold','30 pc','Gold Coin for trading. Price: ₱50 GCash per 1M.',50,1000,'🟡','')">
+      onclick="openItem('GOLD COIN','Gold Coin for trading. Price: ₱50 GCash per 1M.','30 pc',50,1000,'🟡','')">
       <div class="itemImg">🟡</div>
       <div class="itemInfo">
         <div class="name">GOLD COIN</div>
-        <div class="desc">Gold</div>
+        <div class="desc">Gold Coin for trading. ₱50 per 1M.</div>
         <div class="price">₱50 / 1M</div>
         <div class="perEach">Per Each: ₱50 • 1M</div>
       </div>
     </div>
 
     <div class="item" data-cat="extreme" data-name="PROT POT"
-      onclick="openItem('PROT POT','Upgrade Materials','30 pc','Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.',10,100,'🟨','')">
+      onclick="openItem('PROT POT','Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.','30 pc',10,100,'🟨','')">
       <div class="itemImg">🟨</div>
       <div class="itemInfo">
         <div class="name">PROT POT</div>
-        <div class="desc">Upgrade Materials</div>
+        <div class="desc">Upgrades armors up to +4. Raises defence.</div>
         <div class="price">₱10 / 100K</div>
         <div class="perEach">Per Each: ₱10 • 100K</div>
       </div>
     </div>
 
     <div class="item" data-cat="extreme" data-name="LUX PROT POT"
-      onclick="openItem('LUX PROT POT','Upgrade Materials','30 pc','Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.',20,200,'🟠','')">
+      onclick="openItem('LUX PROT POT','Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.','30 pc',20,200,'🟠','')">
       <div class="itemImg">🟠</div>
       <div class="itemInfo">
         <div class="name">LUX PROT POT</div>
-        <div class="desc">Upgrade Materials</div>
+        <div class="desc">Upgrades armors up to +9. Raises defence.</div>
         <div class="price">₱20 / 200K</div>
         <div class="perEach">Per Each: ₱20 • 200K</div>
       </div>
@@ -548,7 +590,7 @@ function formatGold(k) {
   return k + "K";
 }
 
-function openItem(name, desc, stock, stats, gcash, gold, emoji, imgUrl) {
+function openItem(name, desc, stock, gcash, gold, emoji, imgUrl) {
   currentItem = name;
   gcashEach = gcash;
   goldEach = gold;
@@ -586,57 +628,4 @@ function copyInquire() {
   let totalG = gcashEach * qty;
   let totalGold = goldEach * qty;
 
-  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Each: ₱" + gcashEach + " / " + formatGold(goldEach) + ". Total: ₱" + totalG + " / " + formatGold(totalGold) + ". Thank you!";
-
-  navigator.clipboard.writeText(text);
-  alert("Copied! Send it on Discord!");
-}
-
-function searchItem() {
-  let input = document.getElementById("searchBox").value.toLowerCase();
-  let items = document.querySelectorAll(".item");
-
-  items.forEach(item => {
-    let text = item.innerText.toLowerCase();
-    let matchSearch = text.includes(input);
-    let matchCat = currentCat === "all" || item.dataset.cat === currentCat;
-    item.style.display = (matchSearch && matchCat) ? "flex" : "none";
-  });
-}
-
-function setCat(el, cat) {
-  document.querySelectorAll(".cat").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  currentCat = cat;
-  searchItem();
-}
-
-function openSort() {
-  document.getElementById("sortModal").style.display = "block";
-}
-
-function closeModal(id) {
-  document.getElementById(id).style.display = "none";
-}
-
-function sortItems(type) {
-  let list = document.getElementById("itemList");
-  let items = Array.from(list.querySelectorAll(".item"));
-
-  if (type === "name") {
-    items.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
-  }
-
-  items.forEach(item => list.appendChild(item));
-  closeModal("sortModal");
-}
-
-window.onclick = function(e) {
-  if (e.target.classList.contains("modal")) {
-    e.target.style.display = "none";
-  }
-}
-</script>
-
-</body>
-</html>
+  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + q

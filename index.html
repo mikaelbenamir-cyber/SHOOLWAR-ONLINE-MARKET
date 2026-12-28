@@ -43,8 +43,8 @@ body {
 
 .search {
   width: 100%;
-  padding: 13px;
-  border-radius: 10px;
+  padding: 14px;
+  border-radius: 12px;
   border: none;
   background: #242436;
   color: #fff;
@@ -59,11 +59,11 @@ body {
 }
 
 .sortBtn {
-  padding: 10px 16px;
+  padding: 11px 18px;
   background: #2d2d44;
   border: none;
   color: #fff;
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: bold;
 }
 
@@ -71,6 +71,7 @@ body {
   color: #4ade80;
   font-size: 13px;
   margin-bottom: 12px;
+  font-weight: bold;
 }
 
 .cats {
@@ -82,7 +83,7 @@ body {
 
 .cat {
   white-space: nowrap;
-  padding: 9px 14px;
+  padding: 10px 15px;
   background: #242436;
   border-radius: 20px;
   font-size: 13px;
@@ -98,8 +99,8 @@ body {
   align-items: center;
   gap: 12px;
   background: #1e1e2e;
-  padding: 12px;
-  border-radius: 14px;
+  padding: 14px;
+  border-radius: 16px;
   margin-bottom: 12px;
   cursor: pointer;
   border: 1px solid #2e2e44;
@@ -135,27 +136,27 @@ body {
 
 .name {
   font-weight: bold;
-  font-size: 16px;
+  font-size: 17px;
   text-transform: uppercase;
 }
 
 .desc {
   font-size: 12px;
   color: #aaa;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .price {
   color: #ffd34d;
   font-weight: bold;
-  margin-top: 5px;
-  font-size: 14px;
+  margin-top: 6px;
+  font-size: 15px;
 }
 
 .perEach {
   font-size: 11px;
   color: #888;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .modal {
@@ -165,7 +166,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.75);
+  background: rgba(0,0,0,0.85);
   z-index: 99;
   padding: 20px;
 }
@@ -173,10 +174,11 @@ body {
 .modalBox {
   background: #1b1b29;
   max-width: 420px;
-  margin: 40px auto;
-  padding: 22px;
-  border-radius: 16px;
+  margin: 35px auto;
+  padding: 24px;
+  border-radius: 18px;
   border: 1px solid #3a3a55;
+  box-shadow: 0 0 25px rgba(123, 60, 255, 0.4);
 }
 
 .closeX {
@@ -184,83 +186,90 @@ body {
   background: #333;
   border: none;
   color: #fff;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   font-size: 18px;
 }
 
 .modalImg {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   background: #2a2a38;
-  border-radius: 12px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
-  margin-bottom: 12px;
+  font-size: 34px;
+  margin-bottom: 14px;
   overflow: hidden;
 }
 
 .modalImg img {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
 }
 
 .modal h2 {
   text-transform: uppercase;
-  font-size: 22px;
+  font-size: 26px;
+  color: #c9a8ff;
+  margin-bottom: 10px;
 }
 
 .modal p {
-  font-size: 14px;
-  color: #ccc;
-  margin-top: 10px;
-  line-height: 1.5;
+  font-size: 16px;
+  color: #ddd;
+  margin-top: 12px;
+  line-height: 1.6;
+  font-weight: 500;
 }
 
 .qtyBox {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .qtyBox label {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: bold;
 }
 
 .qtyBox input {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   margin-top: 8px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: none;
   background: #2a2a3c;
   color: #fff;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .total {
-  margin-top: 16px;
+  margin-top: 18px;
   background: #242438;
-  padding: 14px;
-  border-radius: 12px;
+  padding: 18px;
+  border-radius: 14px;
 }
 
 .total div {
-  margin: 6px 0;
+  margin: 8px 0;
   font-weight: bold;
+  font-size: 18px;
+  color: #ffd34d;
 }
 
 .btn {
   width: 100%;
-  padding: 14px;
+  padding: 16px;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   margin-top: 12px;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
+  text-transform: uppercase;
 }
 
 .copy {
@@ -322,7 +331,7 @@ body {
         'FINE BURR',
         'Upgrade Materials',
         '30 pc',
-        'Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item.',
+        'Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.',
         20,
         200,
         '🟥',
@@ -379,6 +388,48 @@ body {
       </div>
     </div>
 
+    <!-- PROT POT -->
+    <div class="item" data-cat="extreme" data-name="PROT POT"
+      onclick="openItem(
+        'PROT POT',
+        'Upgrade Materials',
+        '30 pc',
+        'Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.',
+        10,
+        100,
+        '🟨',
+        ''
+      )">
+      <div class="itemImg">🟨</div>
+      <div class="itemInfo">
+        <div class="name">PROT POT</div>
+        <div class="desc">Upgrade Materials</div>
+        <div class="price">₱10 / 100K</div>
+        <div class="perEach">Per Each: ₱10 • 100K</div>
+      </div>
+    </div>
+
+    <!-- LUX PROT POT -->
+    <div class="item" data-cat="extreme" data-name="LUX PROT POT"
+      onclick="openItem(
+        'LUX PROT POT',
+        'Upgrade Materials',
+        '30 pc',
+        'Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.',
+        20,
+        200,
+        '🟠',
+        ''
+      )">
+      <div class="itemImg">🟠</div>
+      <div class="itemInfo">
+        <div class="name">LUX PROT POT</div>
+        <div class="desc">Upgrade Materials</div>
+        <div class="price">₱20 / 200K</div>
+        <div class="perEach">Per Each: ₱20 • 200K</div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -387,7 +438,7 @@ body {
   <div class="modalBox">
     <button class="closeX" onclick="closeModal('itemModal')">×</button>
 
-    <div class="modalImg" id="iImage">🟥</div>
+    <div class="modalImg" id="iImage">🟡</div>
 
     <h2 id="iName">ITEM</h2>
     <p><b id="iStock">30 pc</b></p>
@@ -405,7 +456,7 @@ body {
       <div>Each: <span id="iGcashEach"></span> / <span id="iGoldEach"></span></div>
     </div>
 
-    <button class="btn copy" onclick="copyInquire()">Copy Inquiry</button>
+    <button class="btn copy" onclick="copyInquire()">📋 Copy Inquiry</button>
     <button class="btn how" onclick="alert('Pay first via GCash or Gold. Then message PAYASO on Discord.')">How to Buy</button>
     <button class="btn shop" onclick="window.open('https://discord.gg/M72SeRRCr')">Shop Now</button>
   </div>

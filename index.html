@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SchoolWar Trading Hall</title>
 <style>
+* { box-sizing: border-box; }
 body {
-  background: #0f0f14;
-  color: white;
+  background: #0b0b12;
+  color: #fff;
   font-family: sans-serif;
   margin: 0;
   padding: 16px;
@@ -19,30 +20,45 @@ body {
   margin-bottom: 12px;
 }
 .hero {
-  background: linear-gradient(135deg, #3a2160, #1a1030);
-  border-radius: 20px;
-  padding: 30px 20px;
+  background: linear-gradient(135deg, #4b2a7a, #171029);
+  border-radius: 22px;
+  padding: 34px 20px;
   text-align: center;
 }
 .hero p {
   color: #ffb347;
   letter-spacing: 2px;
   font-size: 12px;
+  margin: 0;
 }
 .hero h1 {
-  margin: 6px 0;
+  margin: 8px 0;
   font-size: 34px;
 }
+.hero small {
+  color: #ddd;
+}
+.searchRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
 .search {
-  width: 100%;
-  background: #1e1e26;
+  flex: 1;
+  background: #1c1c27;
   border: none;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 16px;
   color: white;
   font-size: 16px;
-  margin-top: 16px;
-  box-sizing: border-box;
+}
+.sortBtn {
+  width: 54px;
+  background: #1c1c27;
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-size: 22px;
 }
 .cats {
   display: grid;
@@ -51,9 +67,9 @@ body {
   margin-top: 14px;
 }
 .cat {
-  background: #1e1e26;
+  background: #1c1c27;
   border-radius: 30px;
-  padding: 14px;
+  padding: 15px;
   text-align: center;
   font-weight: bold;
 }
@@ -61,20 +77,34 @@ body {
   background: #f0e9ff;
   color: #111;
 }
-.box {
-  margin-top: 22px;
-}
-.row {
+.head {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 24px;
+}
+.head h2 { margin: 0; }
+.how {
+  color: #c9b8ff;
+  font-weight: bold;
+  cursor: pointer;
+}
+.live {
+  color: #7dffb3;
+  font-size: 14px;
+  margin-top: 6px;
 }
 .item {
-  background: #1a1a22;
-  border-radius: 16px;
+  background: #171721;
+  border-radius: 18px;
   padding: 16px;
-  margin-top: 12px;
+  margin-top: 14px;
   cursor: pointer;
+}
+.itemTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .name {
   font-size: 18px;
@@ -82,12 +112,119 @@ body {
 }
 .desc {
   color: #bbb;
-  margin-top: 4px;
+  margin-top: 6px;
+}
+.stats {
+  margin-top: 10px;
+}
+.stat {
+  display: inline-block;
+  background: #123524;
+  color: #7dffb3;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 4px 4px 0 0;
 }
 .price {
   color: #ffd166;
   font-weight: bold;
+  margin-top: 10px;
+}
+.stock {
+  color: #ddd;
+  font-size: 14px;
+}
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 99;
+  padding: 16px;
+}
+.panel {
+  background: #171721;
+  border-radius: 22px;
+  padding: 20px;
+  margin-top: 40px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.close {
+  background: #2c2c3a;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.boxInfo {
+  background: #2a2418;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.rowInfo {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-weight: bold;
+}
+.payBox {
+  background: #22223a;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.payTitle {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.payOpt {
+  background: #171721;
+  border-radius: 12px;
+  padding: 12px;
   margin-top: 8px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  background: #22223a;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  color: white;
+  font-size: 16px;
+  margin-top: 10px;
+}
+.copy {
+  width: 100%;
+  background: #ffc873;
+  border: none;
+  color: #111;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.note {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.sortPanel div {
+  padding: 18px;
+  border-bottom: 1px solid #2a2a38;
+  font-size: 18px;
 }
 .shop {
   display: block;
@@ -100,54 +237,6 @@ body {
   font-weight: bold;
   margin-top: 20px;
 }
-.modal {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #1a1a22;
-  padding: 22px;
-  box-sizing: border-box;
-  border-radius: 22px 22px 0 0;
-  z-index: 99;
-}
-.modal h2 {
-  margin: 0;
-}
-.pay {
-  background: #242433;
-  padding: 14px;
-  border-radius: 12px;
-  margin: 14px 0;
-  color: #ffd166;
-  font-weight: bold;
-}
-input {
-  width: 100%;
-  background: #242433;
-  border: none;
-  border-radius: 12px;
-  padding: 14px;
-  color: white;
-  font-size: 16px;
-  box-sizing: border-box;
-}
-.copy {
-  width: 100%;
-  background: #8b7cff;
-  border: none;
-  color: white;
-  padding: 16px;
-  border-radius: 14px;
-  font-weight: bold;
-  margin-top: 14px;
-}
-.close {
-  color: #bbb;
-  text-align: center;
-  margin-top: 12px;
-}
 </style>
 </head>
 <body>
@@ -157,99 +246,201 @@ input {
 <div class="hero">
   <p>SCHOOLWARS ONLINE</p>
   <h1>Trading Hall</h1>
-  <p>Buy & Sell sa School!</p>
+  <small>Your Name • Your Gate</small>
 </div>
 
-<input class="search" id="searchBox" placeholder="Search items..." onkeyup="searchItem()">
+<div class="searchRow">
+  <input class="search" id="searchBox" placeholder="Search items or stats..." onkeyup="searchItem()">
+  <button class="sortBtn" onclick="openSort()">≡</button>
+</div>
 
 <div class="cats">
-  <div class="cat active">All Items</div>
-  <div class="cat">Gold</div>
-  <div class="cat">Archer</div>
-  <div class="cat">Shaman</div>
-  <div class="cat">Brawler</div>
-  <div class="cat">Swordsman</div>
-  <div class="cat">Extreme</div>
-  <div class="cat">Accessories</div>
+  <div class="cat active" onclick="setCat(this,'all')">All Items</div>
+  <div class="cat" onclick="setCat(this,'gold')">Gold</div>
+  <div class="cat" onclick="setCat(this,'archer')">Archer</div>
+  <div class="cat" onclick="setCat(this,'shaman')">Shaman</div>
+  <div class="cat" onclick="setCat(this,'brawler')">Brawler</div>
+  <div class="cat" onclick="setCat(this,'swordsman')">Swordsman</div>
+  <div class="cat" onclick="setCat(this,'extreme')">Extreme</div>
+  <div class="cat" onclick="setCat(this,'accessories')">Accessories</div>
 </div>
 
-<div class="box">
-  <div class="row">
-    <h2>All Items</h2>
-    <p>Live</p>
+<div class="head">
+  <h2 id="title">All Items</h2>
+  <div class="how" onclick="openHow()">How to buy</div>
+</div>
+<div class="live">● Live</div>
+
+<div id="itemList">
+
+  <div class="item" data-cat="gold" data-name="SchoolWars Gold" onclick="openItem('SchoolWars Gold','Million','100GC','42 pcs','gold')">
+    <div class="itemTop">
+      <div class="name">SchoolWars Gold</div>
+      <div>›</div>
+    </div>
+    <div class="desc">Million</div>
+    <div class="price">100GC</div>
+    <div class="stock">42 pcs</div>
   </div>
 
-  <div class="item" onclick="openItem('Math Book','Good Condition','₱150')">
-    <div class="name">Math Book</div>
-    <div class="desc">Good Condition</div>
-    <div class="price">₱150</div>
+  <div class="item" data-cat="accessories" data-name="Jade Ring Lv120" onclick="openItem('Jade Ring [Lv:120]','Accessories','250K','1 pc','accessories','Defence: +4, Dex: +7','Level: 120')">
+    <div class="itemTop">
+      <div class="name">Jade Ring [Lv:120]</div>
+      <div>›</div>
+    </div>
+    <div class="desc">View stats</div>
+    <div class="stats">
+      <span class="stat">Defence: +4</span>
+      <span class="stat">Dex: +7</span>
+    </div>
+    <div class="price">250K</div>
+    <div class="stock">1 pc</div>
   </div>
 
-  <div class="item" onclick="openItem('Burr','For Attack Upgrade','₱0')">
-    <div class="name">Burr</div>
+  <div class="item" data-cat="swordsman" data-name="Lite Solar Sword Lightning" onclick="openItem('Lite Solar Sword [Lightning]','Swordsman','20M','1 pc','swordsman','Attack: +3.43%, Accuracy: +5, Int: +5, Energy Value: +109','')">
+    <div class="itemTop">
+      <div class="name">Lite Solar Sword [Lightning]</div>
+      <div>›</div>
+    </div>
+    <div class="desc">View stats</div>
+    <div class="stats">
+      <span class="stat">Attack: +3.43%</span>
+      <span class="stat">Accuracy: +5</span>
+      <span class="stat">Int: +5</span>
+      <span class="stat">Energy: +109</span>
+    </div>
+    <div class="price">20M</div>
+    <div class="stock">1 pc</div>
+  </div>
+
+  <div class="item" data-cat="materials" data-name="Fine Burr" onclick="openItem('Fine Burr','For Attack Upgrade','₱0','Many','materials','','')">
+    <div class="itemTop">
+      <div class="name">Fine Burr</div>
+      <div>›</div>
+    </div>
     <div class="desc">For Attack Upgrade</div>
     <div class="price">₱0</div>
   </div>
 
-  <div class="item" onclick="openItem('Fine Burr','For Attack Upgrade','₱0')">
-    <div class="name">Fine Burr</div>
-    <div class="desc">For Attack Upgrade</div>
-    <div class="price">₱0</div>
-  </div>
-
-  <div class="item" onclick="openItem('Lux Prot','For Defence','₱0')">
-    <div class="name">Lux Prot</div>
+  <div class="item" data-cat="materials" data-name="Lux Prot" onclick="openItem('Lux Prot','For Defence','₱0','Many','materials','','')">
+    <div class="itemTop">
+      <div class="name">Lux Prot</div>
+      <div>›</div>
+    </div>
     <div class="desc">For Defence</div>
     <div class="price">₱0</div>
   </div>
 
-  <div class="item" onclick="openItem('Prot','For Defence','₱0')">
-    <div class="name">Prot</div>
+  <div class="item" data-cat="materials" data-name="Prot" onclick="openItem('Prot','For Defence','₱0','Many','materials','','')">
+    <div class="itemTop">
+      <div class="name">Prot</div>
+      <div>›</div>
+    </div>
     <div class="desc">For Defence</div>
     <div class="price">₱0</div>
   </div>
 
-  <a href="https://discord.gg/M72SeRRCr" target="_blank" class="shop">
-    Shop Now
-  </a>
 </div>
+
+<a href="https://discord.gg/M72SeRRCr" target="_blank" class="shop">
+  Shop Now
+</a>
 
 <div class="modal" id="itemModal">
-  <h2 id="mName"></h2>
-  <p id="mDesc"></p>
-  <div class="price" id="mPrice"></div>
+  <div class="panel">
+    <div class="panelHead">
+      <h2>Item details</h2>
+      <button class="close" onclick="closeModal('itemModal')">× Close</button>
+    </div>
 
-  <div class="pay">
-    Payment First: GCash
+    <h2 id="iName"></h2>
+
+    <div class="boxInfo">
+      <div class="rowInfo">
+        <span>PRICE</span>
+        <span id="iPrice"></span>
+      </div>
+      <div class="rowInfo">
+        <span>AVAILABLE</span>
+        <span id="iStock"></span>
+      </div>
+    </div>
+
+    <div class="note" id="iDesc"></div>
+    <div class="note" id="iStats"></div>
+
+    <div class="payBox">
+      <div class="payTitle">Payment</div>
+      <div class="payOpt">GCash</div>
+      <div class="payOpt">Gold Coin</div>
+    </div>
+
+    <input id="qty" type="number" placeholder="Ilan kukunin mo?" value="1">
+
+    <button class="copy" onclick="copyInquire()">Copy Inquiry</button>
+
+    <div class="note">
+      Payment first. Confirm muna sa Discord bago magbayad.
+    </div>
   </div>
+</div>
 
-  <input id="qty" type="number" placeholder="Ilan kukunin mo?" value="1">
+<div class="modal" id="howModal">
+  <div class="panel">
+    <div class="panelHead">
+      <h2>How to buy</h2>
+      <button class="close" onclick="closeModal('howModal')">× Close</button>
+    </div>
 
-  <button class="copy" onclick="copyInquire()">
-    Copy Inquire
-  </button>
+    <div class="note">
+      1. Pumunta sa Discord.<br><br>
+      2. Pm mo ako.<br><br>
+      3. Sabihin ang item + quantity.<br><br>
+      Payment first: GCash or Gold.
+    </div>
+  </div>
+</div>
 
-  <div class="close" onclick="closeItem()">Close</div>
+<div class="modal" id="sortModal">
+  <div class="panel sortPanel">
+    <div class="panelHead">
+      <h2>Sort</h2>
+      <button class="close" onclick="closeModal('sortModal')">×</button>
+    </div>
+    <div onclick="sortItems('default')">Default order</div>
+    <div onclick="sortItems('name')">Name A-Z</div>
+  </div>
 </div>
 
 <script>
 let currentItem = "";
+let currentCat = "all";
 
-function openItem(name, desc, price) {
+function openItem(name, desc, price, stock, cat, stats, extra) {
   currentItem = name;
-  document.getElementById("mName").textContent = name;
-  document.getElementById("mDesc").textContent = desc;
-  document.getElementById("mPrice").textContent = price;
+  document.getElementById("iName").textContent = name;
+  document.getElementById("iDesc").textContent = desc;
+  document.getElementById("iPrice").textContent = price;
+  document.getElementById("iStock").textContent = stock;
+  document.getElementById("iStats").textContent = stats + " " + extra;
   document.getElementById("itemModal").style.display = "block";
 }
 
-function closeItem() {
-  document.getElementById("itemModal").style.display = "none";
+function openHow() {
+  document.getElementById("howModal").style.display = "block";
+}
+
+function openSort() {
+  document.getElementById("sortModal").style.display = "block";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
 }
 
 function copyInquire() {
   let qty = document.getElementById("qty").value;
-  let text = "Hi! Gusto ko po ng " + currentItem + " x" + qty + ". Payment first po sa GCash. Salamat!";
+  let text = "Hi! Gusto ko po ng " + currentItem + " x" + qty + ". Payment po sa GCash o Gold. Salamat!";
   navigator.clipboard.writeText(text);
   alert("Copied! Ipadala sa Discord!");
 }
@@ -260,8 +451,30 @@ function searchItem() {
 
   items.forEach(item => {
     let text = item.innerText.toLowerCase();
-    item.style.display = text.includes(input) ? "block" : "none";
+    let matchSearch = text.includes(input);
+    let matchCat = currentCat === "all" || item.dataset.cat === currentCat;
+    item.style.display = (matchSearch && matchCat) ? "block" : "none";
   });
+}
+
+function setCat(el, cat) {
+  document.querySelectorAll(".cat").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  currentCat = cat;
+  document.getElementById("title").textContent = el.innerText;
+  searchItem();
+}
+
+function sortItems(type) {
+  let list = document.getElementById("itemList");
+  let items = Array.from(list.querySelectorAll(".item"));
+
+  if (type === "name") {
+    items.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
+  }
+
+  items.forEach(item => list.appendChild(item));
+  closeModal("sortModal");
 }
 </script>
 

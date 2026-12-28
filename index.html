@@ -150,7 +150,7 @@ body {
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.55); }
+  50% { opacity: 0.55; }
 }
 
 .cats {
@@ -610,3 +610,13 @@ function setCat(el, cat) {
   currentCat = cat;
   searchItem();
 }
+
+function openSort() {
+  document.getElementById("sortModal").style.display = "block";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function sortItems(type

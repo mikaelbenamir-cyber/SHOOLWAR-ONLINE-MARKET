@@ -17,7 +17,6 @@ body {
   color: #fff;
   padding-bottom: 90px;
   overflow-x: hidden;
-  position: relative;
 }
 
 .bg {
@@ -111,13 +110,11 @@ body {
   font-size: 15px;
   margin-bottom: 14px;
   outline: none;
-  transition: 0.25s;
 }
 
 .search:focus {
   border-color: #8b5cff;
   box-shadow: 0 0 15px rgba(123, 60, 255, 0.5);
-  transform: translateY(-2px);
 }
 
 .topRow {
@@ -153,7 +150,7 @@ body {
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+  50% { opacity: 0.55); }
 }
 
 .cats {
@@ -199,12 +196,6 @@ body {
   box-shadow: 0 6px 20px rgba(0,0,0,0.35);
 }
 
-.item:nth-child(1) { animation-delay: 0.05s; }
-.item:nth-child(2) { animation-delay: 0.12s; }
-.item:nth-child(3) { animation-delay: 0.19s; }
-.item:nth-child(4) { animation-delay: 0.26s; }
-.item:nth-child(5) { animation-delay: 0.33s; }
-
 @keyframes popIn {
   from {
     opacity: 0;
@@ -232,20 +223,12 @@ body {
   justify-content: center;
   font-size: 30px;
   flex-shrink: 0;
-  overflow: hidden;
   animation: iconFloat 2.5s ease-in-out infinite;
 }
 
 @keyframes iconFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
-}
-
-.itemImg img {
-  width: 58px;
-  height: 58px;
-  object-fit: cover;
-  border-radius: 14px;
 }
 
 .itemInfo {
@@ -256,7 +239,6 @@ body {
   font-weight: bold;
   font-size: 18px;
   text-transform: uppercase;
-  color: #fff;
 }
 
 .desc {
@@ -334,14 +316,7 @@ body {
   justify-content: center;
   font-size: 36px;
   margin-bottom: 16px;
-  overflow: hidden;
   animation: iconFloat 2.5s ease-in-out infinite;
-}
-
-.modalImg img {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
 }
 
 .modal h2 {
@@ -377,7 +352,6 @@ body {
   background: #2a2a3c;
   color: #fff;
   font-size: 18px;
-  outline: none;
 }
 
 .total {
@@ -405,7 +379,6 @@ body {
   font-size: 16px;
   cursor: pointer;
   text-transform: uppercase;
-  transition: 0.2s;
 }
 
 .btn:active {
@@ -472,7 +445,7 @@ body {
   <div id="itemList">
 
     <div class="item" data-cat="brawler" data-name="FINE BURR"
-      onclick="openItem('FINE BURR','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.','30 pc',20,200,'🟥','')">
+      onclick="openItem('FINE BURR','Refining item that improves upgrades weapons to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises attack. Used on Weapons. Upgrades up to +9.','30 pc',20,200,'🟥')">
       <div class="itemImg">🟥</div>
       <div class="itemInfo">
         <div class="name">FINE BURR</div>
@@ -483,7 +456,7 @@ body {
     </div>
 
     <div class="item" data-cat="brawler" data-name="BURR"
-      onclick="openItem('BURR','Refining item that upgrades weapons to a maximum of +4. Raises attack. Used on Weapons. Upgrades up to +4.','30 pc',10,100,'🔴','')">
+      onclick="openItem('BURR','Refining item that upgrades weapons to a maximum of +4. Raises attack. Used on Weapons. Upgrades up to +4.','30 pc',10,100,'🔴')">
       <div class="itemImg">🔴</div>
       <div class="itemInfo">
         <div class="name">BURR</div>
@@ -494,7 +467,7 @@ body {
     </div>
 
     <div class="item" data-cat="gold" data-name="GOLD COIN"
-      onclick="openItem('GOLD COIN','Gold Coin for trading. Price: ₱50 GCash per 1M.','30 pc',50,1000,'🟡','')">
+      onclick="openItem('GOLD COIN','Gold Coin for trading. Price: ₱50 GCash per 1M.','30 pc',50,1000,'🟡')">
       <div class="itemImg">🟡</div>
       <div class="itemInfo">
         <div class="name">GOLD COIN</div>
@@ -505,7 +478,7 @@ body {
     </div>
 
     <div class="item" data-cat="extreme" data-name="PROT POT"
-      onclick="openItem('PROT POT','Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.','30 pc',10,100,'🟨','')">
+      onclick="openItem('PROT POT','Refining item that upgrades armors to a maximum of +4. Raises defence. Used on Armour. Upgrades up to +4.','30 pc',10,100,'🟨')">
       <div class="itemImg">🟨</div>
       <div class="itemInfo">
         <div class="name">PROT POT</div>
@@ -516,7 +489,7 @@ body {
     </div>
 
     <div class="item" data-cat="extreme" data-name="LUX PROT POT"
-      onclick="openItem('LUX PROT POT','Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.','30 pc',20,200,'🟠','')">
+      onclick="openItem('LUX PROT POT','Refining item that improves upgrades armors to a maximum of +9. Refining failure from +4 ~ +9 may cause the vanishment of the entire item. Raises defence. Used on Armour. Upgrades up to +9.','30 pc',20,200,'🟠')">
       <div class="itemImg">🟠</div>
       <div class="itemInfo">
         <div class="name">LUX PROT POT</div>
@@ -580,7 +553,7 @@ function formatGold(k) {
   return k + "K";
 }
 
-function openItem(name, desc, stock, gcash, gold, emoji, imgUrl) {
+function openItem(name, desc, stock, gcash, gold, emoji) {
   currentItem = name;
   gcashEach = gcash;
   goldEach = gold;
@@ -590,12 +563,7 @@ function openItem(name, desc, stock, gcash, gold, emoji, imgUrl) {
   document.getElementById("iStock").textContent = stock;
   document.getElementById("iGcashEach").textContent = "₱" + gcashEach;
   document.getElementById("iGoldEach").textContent = formatGold(goldEach);
-
-  if (imgUrl && imgUrl !== "") {
-    document.getElementById("iImage").innerHTML = "<img src='" + imgUrl + "' alt='" + name + "'>";
-  } else {
-    document.getElementById("iImage").textContent = emoji;
-  }
+  document.getElementById("iImage").textContent = emoji;
 
   document.getElementById("qty").value = 1;
   updateTotal();
@@ -621,3 +589,24 @@ function copyInquire() {
   let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Each: ₱" + gcashEach + " / " + formatGold(goldEach) + ". Total: ₱" + totalG + " / " + formatGold(totalGold) + ". Thank you!";
 
   navigator.clipboard.writeText(text);
+  alert("Copied! Send it on Discord!");
+}
+
+function searchItem() {
+  let input = document.getElementById("searchBox").value.toLowerCase();
+  let items = document.querySelectorAll(".item");
+
+  items.forEach(item => {
+    let text = item.innerText.toLowerCase();
+    let matchSearch = text.includes(input);
+    let matchCat = currentCat === "all" || item.dataset.cat === currentCat;
+    item.style.display = (matchSearch && matchCat) ? "flex" : "none";
+  });
+}
+
+function setCat(el, cat) {
+  document.querySelectorAll(".cat").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  currentCat = cat;
+  searchItem();
+}

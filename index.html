@@ -203,6 +203,12 @@ input {
   font-weight: bold;
   margin-top: 20px;
 }
+.footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 20px;
+}
 </style>
 </head>
 <body>
@@ -239,13 +245,17 @@ input {
 
 <div id="itemList">
   <div class="empty">
-    Wala pa! Ako na maglalagay ng items 😎
+    No items yet. New items will be posted here.
   </div>
 </div>
 
 <a href="https://discord.gg/M72SeRRCr" target="_blank" class="shop">
   Shop Now
 </a>
+
+<div class="footer">
+  Verify IGN PAYASO before trading.
+</div>
 
 <div class="modal" id="itemModal">
   <div class="panel">
@@ -276,12 +286,12 @@ input {
       <div class="payOpt">Gold Coin</div>
     </div>
 
-    <input id="qty" type="number" placeholder="Ilan kukunin mo?" value="1">
+    <input id="qty" type="number" placeholder="Enter quantity" value="1">
 
     <button class="copy" onclick="copyInquire()">Copy Inquiry</button>
 
     <div class="note">
-      Payment first. Confirm muna sa Discord kay PAYASO bago magbayad.
+      Payment first. Please confirm with PAYASO on Discord before paying.
     </div>
   </div>
 </div>
@@ -294,10 +304,11 @@ input {
     </div>
 
     <div class="note">
-      1. Pumunta sa Discord.<br><br>
-      2. Pm PAYASO.<br><br>
-      3. Sabihin ang item + quantity.<br><br>
-      Payment first: GCash or Gold.
+      1. Join the Discord server.<br><br>
+      2. Message PAYASO.<br><br>
+      3. Send the item name and quantity.<br><br>
+      Payment first: GCash or Gold Coin.<br><br>
+      Verify IGN PAYASO at Sacred Gate before trading.
     </div>
   </div>
 </div>
@@ -341,9 +352,9 @@ function closeModal(id) {
 
 function copyInquire() {
   let qty = document.getElementById("qty").value;
-  let text = "Hi PAYASO! Gusto ko po ng " + currentItem + " x" + qty + ". Payment po sa GCash o Gold. Salamat!";
+  let text = "Hi PAYASO! I want to buy " + currentItem + " x" + qty + ". Payment via GCash or Gold Coin. Thank you!";
   navigator.clipboard.writeText(text);
-  alert("Copied! Ipadala sa Discord!");
+  alert("Copied! Send it on Discord!");
 }
 
 function searchItem() {

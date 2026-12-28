@@ -29,6 +29,7 @@ body {
 }
 
 .hero .dragon { font-size: 55px; }
+
 .hero h1 {
   color: #ffd700;
   font-size: 26px;
@@ -107,7 +108,7 @@ body {
   border-radius: 16px;
   text-align: center;
   font-weight: bold;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .cat.active {
@@ -125,6 +126,7 @@ h3 { margin: 10px 4px 14px; }
   padding: 14px;
   margin-bottom: 12px;
   animation: popIn 0.4s ease;
+  cursor: pointer;
 }
 
 @keyframes popIn {
@@ -287,14 +289,14 @@ footer {
 </div>
 
 <div class="cats">
-  <div class="cat active" onclick="setCat(this,'all')">All Items</div>
-  <div class="cat" onclick="setCat(this,'gold')">Gold</div>
-  <div class="cat" onclick="setCat(this,'archer')">Archer</div>
-  <div class="cat" onclick="setCat(this,'shaman')">Shaman</div>
-  <div class="cat" onclick="setCat(this,'brawler')">Brawler</div>
-  <div class="cat" onclick="setCat(this,'swordsman')">Swordsman</div>
-  <div class="cat" onclick="setCat(this,'extreme')">Extreme</div>
-  <div class="cat" onclick="setCat(this,'accessories')">Accessories</div>
+  <div class="cat active" onclick="setCat(this,'all')">All Items (5)</div>
+  <div class="cat" onclick="setCat(this,'gold')">Gold (1)</div>
+  <div class="cat" onclick="setCat(this,'archer')">Archer (0)</div>
+  <div class="cat" onclick="setCat(this,'shaman')">Shaman (0)</div>
+  <div class="cat" onclick="setCat(this,'brawler')">Brawler (3)</div>
+  <div class="cat" onclick="setCat(this,'swordsman')">Swordsman (0)</div>
+  <div class="cat" onclick="setCat(this,'extreme')">Extreme (0)</div>
+  <div class="cat" onclick="setCat(this,'accessories')">Accessories (1)</div>
 </div>
 
 <h3 id="listTitle">All Items</h3>
@@ -302,7 +304,7 @@ footer {
 <div id="itemList">
 
   <div class="item" data-cat="gold" data-price="100"
-    onclick="openItem('GOLD COIN','Gold Coin for trading. ₱100 per 1M. Message PAYASO for your order!','AVAILABLE: 10M GOLD',100,1000,'🪙')">
+    onclick="openItem('GOLD COIN','Gold Coin for trading! ₱100 per 1M. Message PAYASO for your order!','AVAILABLE: 10M GOLD',100,1000,'🪙')">
     <div class="itemImg">🪙</div>
     <div class="itemInfo">
       <div class="name">GOLD COIN</div>
@@ -358,7 +360,7 @@ footer {
   </div>
 
   <div class="item" data-cat="accessories" data-price="8"
-    onclick="openItem('MEGAPHONE [10]','Use $ in chat to broadcast your message to everyone! Trade with players: YES.','STOCK: 100 PCS',8,2,'📣')">
+    onclick="openItem('MEGAPHONE [10]','Use $ in chat to broadcast your message to everyone! Trade with players: YES.','STOCK: 100 PCS',8,200,'📣')">
     <div class="itemImg">📣</div>
     <div class="itemInfo">
       <div class="name">MEGAPHONE [10]</div>
@@ -366,7 +368,7 @@ footer {
     </div>
     <div class="right">
       <div class="qty">100 PCS</div>
-      <div class="price">₱8 / 2K</div>
+      <div class="price">₱8 / 200K</div>
     </div>
     <div class="arrow">›</div>
   </div>
@@ -499,7 +501,7 @@ function copyInquire() {
 
 function searchItem() {
   let input = document.getElementById("searchBox").value.toLowerCase();
-  let items = document.querySelectorAll(".item");
+  let items = document.querySelectorAll("#itemList .item");
 
   items.forEach(item => {
     let text = item.innerText.toLowerCase();
@@ -514,7 +516,7 @@ function setCat(el, cat) {
   el.classList.add("active");
   currentCat = cat;
 
-  let title = "All items";
+  let title = "All Items";
   if (cat === "gold") title = "Gold";
   if (cat === "archer") title = "Archer";
   if (cat === "shaman") title = "Shaman";

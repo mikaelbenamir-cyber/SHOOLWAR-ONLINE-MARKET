@@ -2,48 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAYASO Trading Hall</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0a12;color:#fff;font-family:Arial;padding:12px}
-.hero{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 0 30px rgba(255,180,0,.35);animation:glow 2s infinite alternate}
+.hero{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 0 30px rgba(255,180,0,.35);animation:glow 2s infinite alternate}
 @keyframes glow{to{box-shadow:0 0 45px rgba(255,180,0,.6)}}
 .dragon{font-size:55px}
-h1{color:#ffd700;font-size:26px;letter-spacing:2px;animation:pulse 1.5s infinite}
+h1{color:#ffd700;font-size:26px;animation:pulse 1.5s infinite}
 @keyframes pulse{50%{transform:scale(1.04)}}
-.owner{margin-top:8px;color:#ccc;font-size:14px}
+.owner{margin-top:8px;color:#ccc}
 .live{display:inline-block;margin-top:10px;background:#111;padding:6px 14px;border-radius:20px;font-size:13px}
 .live span{color:#00ff88;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.3}}
 .row{display:flex;gap:8px;margin:16px 0;align-items:center}
-#search{flex:1;padding:14px;border-radius:14px;border:none;background:#1c1c2b;color:#fff;font-size:15px}
+#search{flex:1;padding:14px;border-radius:14px;border:none;background:#1c1c2b;color:#fff}
 .sort{padding:14px 18px;border:none;border-radius:14px;background:#ffd700;font-weight:bold;animation:sp 1.6s infinite}
 @keyframes sp{50%{transform:scale(1.06)}}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .cat{background:#1c1c2b;padding:14px;border-radius:16px;text-align:center;font-weight:bold;font-size:13px}
 .cat.on{background:#ffd700;color:#000}
-.item{display:flex;align-items:center;background:#171724;border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;position:relative;z-index:1;animation:pop .4s ease}
+.item{display:flex;align-items:center;background:#171724;border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;position:relative;z-index:5;animation:pop .4s ease}
 @keyframes pop{from{opacity:0;transform:translateY(15px)}}
 .ico{width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:34px;animation:float 2.5s infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 .info{flex:1;margin-left:10px}
 .name{font-weight:bold;font-size:15px;text-transform:uppercase}
 .desc{color:#aaa;font-size:13px;margin-top:4px}
+.attr{color:#00e5ff;font-size:12px;margin-top:5px;font-weight:bold}
 .right{text-align:right}
 .stock{font-weight:bold;color:#ffd700}
 .price{font-size:13px;margin-top:4px;color:#00ff88}
 .arrow{font-size:26px;margin-left:8px;color:#777}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:16px}
-.box{background:#171724;border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;animation:mi .3s ease}
-@keyframes mi{from{transform:scale(.8);opacity:0}}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;align-items:center;justify-content:center;padding:16px}
+.box{background:#171724;border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
 .box h2{text-align:center;color:#ffd700;margin-bottom:12px}
+.attrBox{background:#10101a;border:1px solid #00e5ff;border-radius:12px;padding:12px;margin:12px 0;color:#00e5ff;font-weight:bold}
 .big{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:bold;margin-top:8px}
 .gold{background:#ffd700;color:#000}
 .disc{background:#5865F2;color:#fff}
 .green{background:#00c853;color:#000}
 .close{background:#333;color:#fff}
-.how p{margin:10px 0;color:#ddd}
 .cartCount{background:#ff3b3b;color:#fff;border-radius:20px;padding:4px 10px;font-size:13px;margin-left:6px}
 .cartItem{background:#10101a;border-radius:12px;padding:12px;margin:10px 0}
 .cartItem b{color:#ffd700}
@@ -55,293 +55,236 @@ footer{text-align:center;margin-top:24px;color:#888;font-size:13px}
 <body>
 
 <div class="hero">
-  <div class="dragon">🐉</div>
-  <h1>SCHOOLWARS ONLINE</h1>
-  <h2>Trading Hall</h2>
-  <div class="owner">👤 PAYASO • Sacred Gate</div>
-  <div class="live"><span>● LIVE</span> NOW</div>
+<div class="dragon">🐉</div>
+<h1>SCHOOLWARS ONLINE</h1>
+<h2>Trading Hall</h2>
+<div class="owner">👤 PAYASO • Sacred Gate</div>
+<div class="live"><span>● LIVE</span> NOW</div>
 </div>
 
 <div class="row">
-  <input id="search" placeholder="Search items..." oninput="searchIt()">
-  <button class="sort" onclick="openSort()">SORT</button>
+<input id="search" placeholder="Search items..." oninput="sea()">
+<button class="sort" onclick="so()">SORT</button>
 </div>
 
 <div class="row">
-  <button class="big gold" style="margin:0" onclick="openCart()">🛒 CART <span class="cartCount" id="cartCount">0</span></button>
+<button class="big gold" style="margin:0" onclick="oc()">🛒 CART <span class="cartCount" id="cc">0</span></button>
 </div>
 
 <div class="cats">
-  <div class="cat on" onclick="setCat(this,'all')">All Items (9)</div>
-  <div class="cat" onclick="setCat(this,'gold')">Gold (1)</div>
-  <div class="cat" onclick="setCat(this,'archer')">Archer (0)</div>
-  <div class="cat" onclick="setCat(this,'shaman')">Shaman (0)</div>
-  <div class="cat" onclick="setCat(this,'brawler')">Brawler (5)</div>
-  <div class="cat" onclick="setCat(this,'swordsman')">Swordsman (0)</div>
-  <div class="cat" onclick="setCat(this,'extreme')">Extreme (2)</div>
-  <div class="cat" onclick="setCat(this,'accessories')">Accessories (1)</div>
+<div class="cat on" onclick="sc(this,'all')">All (6)</div>
+<div class="cat" onclick="sc(this,'gold')">Gold (1)</div>
+<div class="cat" onclick="sc(this,'brawler')">Brawler (2)</div>
+<div class="cat" onclick="sc(this,'extreme')">Extreme (2)</div>
+<div class="cat" onclick="sc(this,'accessories')">Accessories (1)</div>
+<div class="cat" onclick="sc(this,'archer')">Archer (0)</div>
+<div class="cat" onclick="sc(this,'shaman')">Shaman (0)</div>
+<div class="cat" onclick="sc(this,'swordsman')">Sword (0)</div>
 </div>
 
 <h3 id="title">All Items</h3>
 <div id="list">
 
-  <div class="item" data-cat="gold" data-price="100" onclick="openItem('GOLD COIN','Gold Coin! ₱100 per 1M. Message PAYASO!','AVAILABLE: 10M GOLD',100,1000,'🪙')">
-    <div class="ico">🪙</div>
-    <div class="info"><div class="name">GOLD COIN</div><div class="desc">AVAILABLE: 10M GOLD</div></div>
-    <div class="right"><div class="stock">10M</div><div class="price">₱100 / 1M</div></div>
-    <div class="arrow">›</div>
-  </div>
+<div class="item" data-cat="gold" data-price="100" onclick="oi('GOLD COIN','₱100 per 1M!','10M GOLD','NONE',100,1000,'🪙')">
+<div class="ico">🪙</div>
+<div class="info"><div class="name">GOLD COIN</div><div class="desc">AVAILABLE: 10M GOLD</div><div class="attr">ATTR: NONE</div></div>
+<div class="right"><div class="stock">10M</div><div class="price">₱100 / 1M</div></div><div class="arrow">›</div>
+</div>
 
-  <div class="item" data-cat="brawler" data-price="10" onclick="openItem('BURR','Upgrades Weapons +4! Perfect for early!','STOCK: 30 PCS',10,100,'🔶')">
-    <div class="ico">🔶</div>
-    <div class="info"><div class="name">BURR</div><div class="desc">UPGRADES WEAPONS +4!</div></div>
-    <div class="right"><div class="stock">30 PCS</div><div class="price">₱10 / 100K</div></div>
-    <div class="arrow">›</div>
-  </div>
+<div class="item" data-cat="brawler" data-price="20" onclick="oi('BURR','+4 Weapons!','30 PCS','WEAPON +4',20,500,'🔶')">
+<div class="ico">🔶</div>
+<div class="info"><div class="name">BURR</div><div class="desc">UPGRADES WEAPONS +4!</div><div class="attr">ATTR: WEAPON +4</div></div>
+<div class="right"><div class="stock">30 PCS</div><div class="price">₱20 / 500K</div></div><div class="arrow">›</div>
+</div>
 
-  <div class="item" data-cat="brawler" data-price="20" onclick="openItem('FINE BURR','Refining item for Weapons! Upgrades weapons up to +9. Raises attack. Failure from +4 to +9 may vanish the item!','STOCK: 30 PCS',20,200,'💎')">
-    <div class="ico">💎</div>
-    <div class="info"><div class="name">FINE BURR</div><div class="desc">UPGRADES WEAPONS +9!</div></div>
-    <div class="right"><div class="stock">30 PCS</div><div class="price">₱20 / 200K</div></div>
-    <div class="arrow">›</div>
-  </div>
+<div class="item" data-cat="brawler" data-price="30" onclick="oi('FINE BURR','+9 Weapons!','30 PCS','WEAPON +9',30,500,'💎')">
+<div class="ico">💎</div>
+<div class="info"><div class="name">FINE BURR</div><div class="desc">UPGRADES WEAPONS +9!</div><div class="attr">ATTR: WEAPON +9</div></div>
+<div class="right"><div class="stock">30 PCS</div><div class="price">₱30 / 500K</div></div><div class="arrow">›</div>
+</div>
 
-  <div class="item" data-cat="brawler" data-price="250" onclick="openItem('LITE DESTRUCTION GAUNTLETS [BLAZE]','Blaze! PVP BEAST!','STOCK: 1 PCS',250,4000,'🔥')">
-    <div class="ico">🔥</div>
-    <div class="info"><div class="name">LITE DESTRUCTION GAUNTLETS</div><div class="desc">[BLAZE] • PVP BEAST!</div></div>
-    <div class="right"><div class="stock">1 PCS</div><div class="price">₱250 / 4M</div></div>
-    <div class="arrow">›</div>
-  </div>
+<div class="item" data-cat="extreme" data-price="20" onclick="oi('PROT POT','ARMOR +4!','30 PCS','ARMOR +4',20,500,'🧪')">
+<div class="ico">🧪</div>
+<div class="info"><div class="name">PROT POT</div><div class="desc">UPGRADES ARMOR +4!</div><div class="attr">ATTR: ARMOR +4</div></div>
+<div class="right"><div class="stock">30 PCS</div><div class="price">₱20 / 500K</div></div><div class="arrow">›</div>
+</div>
 
-  <div class="item" data-cat="brawler" data-price="200" onclick="openItem('LITE DESTRUCTION GAUNTLETS [LIGHTNING]','Lightning! Paralysis!','STOCK: 1 PCS',200,3500,'⚡')">
-    <div class="ico">⚡</div>
-    <div class="info"><div class="name">LITE DESTRUCTION GAUNTLETS</div><div class="desc">[LIGHTNING] • PARALYSIS!</div></div>
-    <div class="right"><div class="stock">1 PCS</div><div class="price">₱200 / 3.5M</div></div>
-    <div class="arrow">›</div>
-  </div>
+<div class="item" data-cat="extreme" data-price="30" onclick="oi('LUX PROT POT','ARMOR +9!','30 PCS','ARMOR +9',30,500,'⚗️')">
+<div class="ico">⚗️</div>
+<div class="info"><div class="name">LUX PROT POT</div><div class="desc">UPGRADES ARMOR +9!</div><div class="attr">ATTR: ARMOR +9</div></div>
+<div class="right"><div class="stock">30 PCS</div><div class="price">₱30 / 500K</div></div><div class="arrow">›</div>
+</div>
 
-  <div class="item" data-cat="brawler" data-price="300" onclick="openItem('DESTRUCTION GAUNTLETS [VENOM] +1','Venom +1! Poison!','STOCK: 1 PCS',300,5000,'🟢')">
-    <div class="ico">🟢</div>
-    <div class="info"><div class="name">DESTRUCTION GAUNTLETS</div><div class="desc">[VENOM] +1 • POISON!</div></div>
-    <div class="right"><div class="stock">1 PCS</div><div class="price">₱300 / 5M</div></div>
-    <div class="arrow">›</div>
-  </div>
-
-  <div class="item" data-cat="extreme" data-price="20" onclick="openItem('LUX PROT POT','Upgrades Armor +9! Strong for your build!','STOCK: 30 PCS',20,200,'⚗️')">
-    <div class="ico">⚗️</div>
-    <div class="info"><div class="name">LUX PROT POT</div><div class="desc">UPGRADES ARMOR +9!</div></div>
-    <div class="right"><div class="stock">30 PCS</div><div class="price">₱20 / 200K</div></div>
-    <div class="arrow">›</div>
-  </div>
-
-  <div class="item" data-cat="extreme" data-price="10" onclick="openItem('PROT POT','Upgrades Armor +4! Perfect for early!','STOCK: 30 PCS',10,100,'🧪')">
-    <div class="ico">🧪</div>
-    <div class="info"><div class="name">PROT POT</div><div class="desc">UPGRADES ARMOR +4!</div></div>
-    <div class="right"><div class="stock">30 PCS</div><div class="price">₱10 / 100K</div></div>
-    <div class="arrow">›</div>
-  </div>
-
-  <div class="item" data-cat="accessories" data-price="8" onclick="openItem('MEGAPHONE [10]','Broadcast! Tradeable!','STOCK: 100 PCS',8,200,'📣')">
-    <div class="ico">📣</div>
-    <div class="info"><div class="name">MEGAPHONE [10]</div><div class="desc">BROADCAST! • TRADEABLE</div></div>
-    <div class="right"><div class="stock">100 PCS</div><div class="price">₱8 / 200K</div></div>
-    <div class="arrow">›</div>
-  </div>
+<div class="item" data-cat="accessories" data-price="8" onclick="oi('MEGAPHONE [10]','BROADCAST!','100 PCS','BROADCAST',8,200,'📣')">
+<div class="ico">📣</div>
+<div class="info"><div class="name">MEGAPHONE [10]</div><div class="desc">BROADCAST!</div><div class="attr">ATTR: BROADCAST</div></div>
+<div class="right"><div class="stock">100</div><div class="price">₱8 / 200K</div></div><div class="arrow">›</div>
+</div>
 
 </div>
 
-<button class="big gold" onclick="openHow()">HOW TO BUY</button>
-
+<button class="big gold" onclick="ohow()">HOW TO BUY</button>
 <footer>Verify IGN PAYASO before trading.</footer>
 
-<div class="modal" id="itemModal">
-  <div class="box">
-    <h2 id="iName">ITEM</h2>
-    <div style="text-align:center;font-size:60px" id="iImage">🪙</div>
-    <p id="iDesc"></p>
-    <p style="text-align:center;color:#00ff88;font-weight:bold" id="iStock"></p>
-    <div class="row" style="background:#10101a;padding:12px;border-radius:12px">
-      <span>GCash</span><span id="iG">₱0</span>
-    </div>
-    <div class="row" style="background:#10101a;padding:12px;border-radius:12px">
-      <span>Gold</span><span id="iGold">0</span>
-    </div>
-    <div class="row">
-      <span>Qty</span>
-      <input id="qty" type="number" value="1" min="1" oninput="total()" style="width:90px;padding:10px;border-radius:10px;background:#0c0c16;color:#fff;text-align:center">
-    </div>
-    <div class="row" style="background:#10101a;padding:14px;border-radius:14px;font-weight:bold">
-      <span>Total ₱<b id="tG">0</b></span>
-      <span>Gold <b id="tGold">0</b></span>
-    </div>
-    <button class="big green" onclick="addToCart()">ADD TO CART 🛒</button>
-    <button class="big disc" onclick="copy()">COPY ONLY THIS</button>
-    <button class="big close" onclick="closeM('itemModal')">CLOSE</button>
-  </div>
+<div class="modal" id="im">
+<div class="box">
+<h2 id="iN">ITEM</h2>
+<div style="text-align:center;font-size:60px" id="iI">🪙</div>
+<p id="iD"></p>
+<div class="attrBox">ATTRIBUTES:<br><span id="iA"></span></div>
+<p style="text-align:center;color:#00ff88;font-weight:bold" id="iS"></p>
+<div class="row" style="background:#10101a;padding:12px;border-radius:12px"><span>GCash</span><span id="iG">₱0</span></div>
+<div class="row" style="background:#10101a;padding:12px;border-radius:12px"><span>Gold</span><span id="iGo">0</span></div>
+<div class="row"><span>Qty</span><input id="q" type="number" value="1" min="1" oninput="to()" style="width:90px;padding:10px;border-radius:10px;background:#0c0c16;color:#fff;text-align:center"></div>
+<div class="row" style="background:#10101a;padding:14px;border-radius:14px;font-weight:bold">
+<span>₱<b id="tG">0</b></span><span>Gold <b id="tGo">0</b></span>
+</div>
+<button class="big green" onclick="ac()">ADD TO CART 🛒</button>
+<button class="big disc" onclick="copy()">COPY ONLY THIS</button>
+<button class="big close" onclick="cm('im')">CLOSE</button>
+</div>
 </div>
 
-<div class="modal" id="cartModal">
-  <div class="box">
-    <h2>🛒 YOUR CART</h2>
-    <div id="cartList"></div>
-    <div class="row" style="background:#10101a;padding:14px;border-radius:14px;font-weight:bold;margin-top:10px">
-      <span>GRAND ₱<b id="cartG">0</b></span>
-      <span>Gold <b id="cartGold">0</b></span>
-    </div>
-    <button class="big disc" onclick="copyCart()">COPY FULL ORDER</button>
-    <button class="big close" onclick="clearCart()">CLEAR CART</button>
-    <button class="big gold" onclick="closeM('cartModal')">BACK</button>
-  </div>
+<div class="modal" id="cm2">
+<div class="box">
+<h2>🛒 CART</h2>
+<div id="cl"></div>
+<div class="row" style="background:#10101a;padding:14px;border-radius:14px;font-weight:bold;margin-top:10px">
+<span>₱<b id="cG">0</b></span><span>Gold <b id="cGo">0</b></span>
+</div>
+<button class="big disc" onclick="cc()">COPY FULL ORDER</button>
+<button class="big close" onclick="cart=[];uc()">CLEAR</button>
+<button class="big gold" onclick="cm('cm2')">BACK</button>
+</div>
 </div>
 
-<div class="modal" id="howModal">
-  <div class="box how">
-    <h2>HOW TO BUY</h2>
-    <p>1. Tap item</p>
-    <p>2. Set quantity</p>
-    <p>3. Add to Cart</p>
-    <p>4. Add more</p>
-    <p>5. Open Cart</p>
-    <p>6. Copy Full Order</p>
-    <p>7. Pay first</p>
-    <p>8. Message PAYASO</p>
-    <p>9. Wait confirmation!</p>
-    <button class="big close" onclick="closeM('howModal')">CLOSE</button>
-  </div>
+<div class="modal" id="wm">
+<div class="box">
+<h2>HOW TO BUY</h2>
+<p>1. Tap item</p>
+<p>2. Check Attributes</p>
+<p>3. Set quantity</p>
+<p>4. Add to Cart</p>
+<p>5. Open Cart</p>
+<p>6. Copy Full Order</p>
+<p>7. Pay first</p>
+<p>8. Message PAYASO</p>
+<p>9. Wait confirmation!</p>
+<button class="big close" onclick="cm('wm')">CLOSE</button>
+</div>
 </div>
 
-<div class="modal" id="sortModal">
-  <div class="box">
-    <h2>SORT</h2>
-    <button class="big gold" onclick="sortIt('name')">NAME A-Z</button>
-    <button class="big gold" onclick="sortIt('low')">PRICE LOW</button>
-    <button class="big gold" onclick="sortIt('high')">PRICE HIGH</button>
-    <button class="big close" onclick="closeM('sortModal')">CLOSE</button>
-  </div>
+<div class="modal" id="sm">
+<div class="box">
+<h2>SORT</h2>
+<button class="big gold" onclick="sort('name')">NAME A-Z</button>
+<button class="big gold" onclick="sort('low')">PRICE LOW</button>
+<button class="big gold" onclick="sort('high')">PRICE HIGH</button>
+<button class="big close" onclick="cm('sm')">CLOSE</button>
+</div>
 </div>
 
 <script>
-let item="",cat="all",gc=0,go=0,cart=[];
-
-function fg(k){
- if(k>=1000){
-  let m=k/1000;
-  return (Number.isInteger(m)?m:m.toFixed(1))+"M";
- }
- return k+"K";
+let it="",cat="all",gc=0,go=0,cart=[];
+function fg(k){if(k>=1000){let m=k/1000;return(Number.isInteger(m)?m:m.toFixed(1))+"M"}return k+"K"}
+function ohow(){document.getElementById("wm").style.display="flex"}
+function oi(n,d,s,a,g,gold,e){
+it=n;gc=g;go=gold;
+document.getElementById("iN").textContent=n;
+document.getElementById("iD").textContent=d;
+document.getElementById("iS").textContent=s;
+document.getElementById("iA").textContent=a;
+document.getElementById("iG").textContent="₱"+gc;
+document.getElementById("iGo").textContent=fg(go);
+document.getElementById("iI").textContent=e;
+document.getElementById("q").value=1;
+to();
+document.getElementById("im").style.display="flex"
 }
-
-function openHow(){howModal.style.display="flex"}
-
-function openItem(n,d,s,g,gold,e){
- item=n;gc=g;go=gold;
- iName.textContent=n;
- iDesc.textContent=d;
- iStock.textContent=s;
- iG.textContent="₱"+gc;
- iGold.textContent=fg(go);
- iImage.textContent=e;
- qty.value=1;
- total();
- itemModal.style.display="flex";
+function to(){
+let q=+document.getElementById("q").value||1;
+if(q<1)q=1;
+document.getElementById("tG").textContent=gc*q;
+document.getElementById("tGo").textContent=fg(go*q)
 }
-
-function total(){
- let q=Number(qty.value)||1;
- if(q<1)q=1;
- tG.textContent=gc*q;
- tGold.textContent=fg(go*q);
+function ac(){
+let q=+document.getElementById("q").value||1;
+if(q<1)q=1;
+let f=false;
+cart.forEach(x=>{if(x.n===it){x.q+=q;f=true}});
+if(!f)cart.push({n:it,q:q,g:gc,gold:go});
+uc();alert("Added!");cm("im")
 }
-
-function addToCart(){
- let q=Number(qty.value)||1;
- if(q<1)q=1;
- let f=false;
- cart.forEach(x=>{if(x.n===item){x.q+=q;f=true}});
- if(!f)cart.push({n:item,q:q,g:gc,gold:go});
- updateCart();
- alert("Added!");
- closeM("itemModal");
+function uc(){
+document.getElementById("cc").textContent=cart.length;
+let h="",tg=0,tg2=0;
+cart.forEach((x,i)=>{
+let a=x.g*x.q,b=x.gold*x.q;tg+=a;tg2+=b;
+h+="<div class='cartItem'><b>"+x.n+"</b><br>Qty: "+x.q+"<br>Each: ₱"+x.g+" / "+fg(x.gold)+"<br>Total: ₱"+a+" / "+fg(b);
+h+="<div class='qtyRow'><button class='big gold' style='margin:0;padding:8px' onclick='chg("+i+",-1)'>-</button>";
+h+="<input value='"+x.q+"' oninput='setq("+i+",this.value)'>";
+h+="<button class='big gold' style='margin:0;padding:8px' onclick='chg("+i+",1)'>+</button>";
+h+="<button class='big close' style='margin:0;padding:8px' onclick='del("+i+")'>X</button></div></div>"
+});
+document.getElementById("cl").innerHTML=h;
+document.getElementById("cG").textContent=tg;
+document.getElementById("cGo").textContent=fg(tg2)
 }
-
-function updateCart(){
- cartCount.textContent=cart.length;
- let h="",tg=0,tg2=0;
- cart.forEach((x,i)=>{
-  let a=x.g*x.q,b=x.gold*x.q;
-  tg+=a;tg2+=b;
-  h+="<div class='cartItem'><b>"+x.n+"</b><br>Qty: "+x.q+"<br>Each: ₱"+x.g+" / "+fg(x.gold)+"<br>Total: ₱"+a+" / "+fg(b);
-  h+="<div class='qtyRow'><button class='big gold' style='margin:0;padding:8px' onclick='chg("+i+",-1)'>-</button>";
-  h+="<input value='"+x.q+"' oninput='setq("+i+",this.value)'>";
-  h+="<button class='big gold' style='margin:0;padding:8px' onclick='chg("+i+",1)'>+</button>";
-  h+="<button class='big close' style='margin:0;padding:8px' onclick='del("+i+")'>X</button></div></div>";
- });
- cartList.innerHTML=h;
- cartG.textContent=tg;
- cartGold.textContent=fg(tg2);
+function chg(i,a){cart[i].q+=a;if(cart[i].q<1)cart[i].q=1;uc()}
+function setq(i,v){let q=+v||1;if(q<1)q=1;cart[i].q=q;uc()}
+function del(i){cart.splice(i,1);uc()}
+function oc(){uc();document.getElementById("cm2").style.display="flex"}
+function cc(){
+if(!cart.length){alert("Empty!");return}
+let t="Hi PAYASO! I want to order:\n\n",tg=0,tg2=0;
+cart.forEach(x=>{
+let a=x.g*x.q,b=x.gold*x.q;tg+=a;tg2+=b;
+t+=x.n+" x"+x.q+". Each: ₱"+x.g+" / "+fg(x.gold)+". Total: ₱"+a+" / "+fg(b)+"\n"
+});
+t+="\nGRAND: ₱"+tg+" / "+fg(tg2)+"\nThank you!";
+navigator.clipboard.writeText(t);alert("FULL ORDER COPIED!")
 }
-
-function chg(i,a){cart[i].q+=a;if(cart[i].q<1)cart[i].q=1;updateCart()}
-function setq(i,v){let q=Number(v)||1;if(q<1)q=1;cart[i].q=q;updateCart()}
-function del(i){cart.splice(i,1);updateCart()}
-function openCart(){updateCart();cartModal.style.display="flex"}
-function clearCart(){cart=[];updateCart()}
-
-function copyCart(){
- if(!cart.length){alert("Empty!");return}
- let t="Hi PAYASO! I want to order:\n\n",tg=0,tg2=0;
- cart.forEach(x=>{
-  let a=x.g*x.q,b=x.gold*x.q;
-  tg+=a;tg2+=b;
-  t+=x.n+" x"+x.q+". Each: ₱"+x.g+" / "+fg(x.gold)+". Total: ₱"+a+" / "+fg(b)+"\n";
- });
- t+="\nGRAND: ₱"+tg+" / "+fg(tg2)+"\nThank you!";
- navigator.clipboard.writeText(t);
- alert("FULL ORDER COPIED!");
-}
-
 function copy(){
- let q=Number(qty.value)||1;
- let t="Hi PAYASO! I want "+item+" x"+q+". Each: ₱"+gc+" / "+fg(go)+". Total: ₱"+(gc*q)+" / "+fg(go*q)+". Thank you!";
- navigator.clipboard.writeText(t);
- alert("Copied!");
+let q=+document.getElementById("q").value||1;
+let t="Hi PAYASO! I want "+it+" x"+q+". Each: ₱"+gc+" / "+fg(go)+". Total: ₱"+(gc*q)+" / "+fg(go*q)+". Thank you!";
+navigator.clipboard.writeText(t);alert("Copied!")
 }
-
-function searchIt(){
- let v=search.value.toLowerCase();
- document.querySelectorAll("#list .item").forEach(x=>{
-  let okS=x.innerText.toLowerCase().includes(v);
-  let okC=cat==="all"||x.dataset.cat===cat;
-  x.style.display=(okS&&okC)?"flex":"none";
- });
+function sea(){
+let v=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#list .item").forEach(x=>{
+let okS=x.innerText.toLowerCase().includes(v);
+let okC=cat==="all"||x.dataset.cat===cat;
+x.style.display=(okS&&okC)?"flex":"none"
+})
 }
-
-function setCat(el,c){
- document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));
- el.classList.add("on");
- cat=c;
- title.textContent=el.innerText.split("(")[0];
- searchIt();
+function sc(el,c){
+document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));
+el.classList.add("on");cat=c;
+let t="All Items";
+if(c==="gold")t="Gold";
+if(c==="brawler")t="Brawler";
+if(c==="extreme")t="Extreme";
+if(c==="accessories")t="Accessories";
+if(c==="archer")t="Archer";
+if(c==="shaman")t="Shaman";
+if(c==="swordsman")t="Swordsman";
+document.getElementById("title").textContent=t;sea()
 }
-
-function openSort(){sortModal.style.display="flex"}
-function closeM(id){document.getElementById(id).style.display="none"}
-
-function sortIt(t){
- let l=document.getElementById("list");
- let a=Array.from(l.querySelectorAll(".item"));
- a.sort((x,y)=>{
-  if(t==="name")return x.querySelector(".name").innerText.localeCompare(y.querySelector(".name").innerText);
-  let px=+x.dataset.price,py=+y.dataset.price;
-  return t==="low"?px-py:py-px;
- });
- a.forEach(x=>l.appendChild(x));
- closeM("sortModal");
+function so(){document.getElementById("sm").style.display="flex"}
+function cm(id){document.getElementById(id).style.display="none"}
+function sort(t){
+let l=document.getElementById("list");
+let a=Array.from(l.querySelectorAll(".item"));
+a.sort((x,y)=>{
+if(t==="name")return x.querySelector(".name").innerText.localeCompare(y.querySelector(".name").innerText);
+let px=+x.dataset.price,py=+y.dataset.price;
+return t==="low"?px-py:py-px
+});
+a.forEach(x=>l.appendChild(x));cm("sm")
 }
-
-window.onclick=function(e){
- if(e.target.classList.contains("modal"))e.target.style.display="none";
-}
+document.querySelectorAll(".modal").forEach(m=>{
+m.addEventListener("click",e=>{if(e.target===m)m.style.display="none"})
+});
 </script>
 </body>
 </html>
